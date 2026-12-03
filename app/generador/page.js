@@ -261,8 +261,8 @@ export default function GeneradorQR() {
   const hastaStr = String(Number(desde) + Math.max(0, totalSeleccionado - 1)).padStart(4, '0');
   const desdeStr = String(desde).padStart(4, '0');
 
-  return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#090d16', color: '#ffffff', fontFamily: 'sans-serif', padding: '24px' }}>
+
+   
      return (
     <div style={{ minHeight: '100vh', backgroundColor: '#090d16', color: '#ffffff', fontFamily: 'sans-serif', padding: '24px' }}>
       <style>
