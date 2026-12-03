@@ -268,3 +268,130 @@ export default function GeneradorQR() {
       </style>
 
       <div className="no-print" style={{ maxWidth: '900px', margin: '0 auto 24px auto', backgroundColor: '#111827', border: '1px solid #3b82f6', borderRadius: '16px', padding: '24px' }}>
+<div className="no-print" style={{ maxWidth: '900px', margin: '0 auto 24px auto', backgroundColor: '#111827', border: '1px solid #3b82f6', borderRadius: '16px', padding: '24px' }}>
+        <h1 style={{ fontSize: '24px', fontWeight: '900', textAlign: 'center', marginBottom: '16px' }}>
+          Generador QR <span style={{ color: '#3b82f6' }}>TapPlus</span>
+        </h1>
+
+        <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginBottom: '20px', flexWrap: 'wrap' }}>
+          <button onClick={() => setModo('a3')} style={{ padding: '10px 16px', borderRadius: '8px', border: 'none', fontWeight: '700', cursor: 'pointer', backgroundColor: modo === 'a3' ? '#3b82f6' : '#1f2937', color: '#fff' }}>
+            Planilla A3 Calcomanias (2,5 x 2,5 cm)
+          </button>
+          <button onClick={() => setModo('placa')} style={{ padding: '10px 16px', borderRadius: '8px', border: 'none', fontWeight: '700', cursor: 'pointer', backgroundColor: modo === 'placa' ? '#3b82f6' : '#1f2937', color: '#fff' }}>
+            Placas Completas (Stock)
+          </button>
+          <button onClick={() => setModo('individual')} style={{ padding: '10px 16px', borderRadius: '8px', border: 'none', fontWeight: '700', cursor: 'pointer', backgroundColor: modo === 'individual' ? '#3b82f6' : '#1f2937', color: '#fff' }}>
+            QR Individual
+          </button>
+        </div>
+
+        {modo === 'individual' && (
+          <div style={{ maxWidth: '400px', margin: '0 auto', textAlign: 'center' }}>
+            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '700' }}>Numero de placa (ej: 0010):</label>
+            <input type="text" value={codigoInd} onChange={(e) => setCodigoInd(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', marginBottom: '12px', color: '#000' }} />
+            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '700' }}>Version / Logo central:</label>
+            <select value={logoInd} onChange={(e) => setLogoInd(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', marginBottom: '16px', color: '#000' }}>
+              {LOGOS_DISPONIBLES.map((l) => <option key={l.id} value={l.id}>{l.nombre}</option>)}
+            </select>
+            <canvas ref={previewRef} style={{ background: '#fff', padding: '10px', borderRadius: '12px' }} />
+            <p style={{ fontSize: '12px', color: '#9ca3af', marginTop: '8px' }}>Enlace: https://tapplus.com.ar{codigoInd}</p>
+          </div>
+        )}
+
+        {(modo === 'a3' || modo === 'placa') && (
+          <div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', marginBottom: '16px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', marginBottom: '4px' }}>Empezar desde el Nro:</label>
+                <input type="number" value={desde} onChange={(e) => setDesde(e.target.value)} style={{ width: '100%', padding: '8px', borderRadius: '8px', color: '#000', fontWeight: '700' }} />
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', marginBottom: '4px' }}>Color del QR:</label>
+                <input type="color" value={colorQR} onChange={(e) => setColorQR(e.target.value)} style={{ width: '100%', height: '38px', borderRadius: '8px' }} />
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px', marginBottom: '16px', backgroundColor: '#1f2937', padding: '14px', borderRadius: '12px' }}>
+              {LOGOS_DISPONIBLES.map((l) => (
+                <div key={l.id}>
+                  <label style={{ display: 'block', fontSize: '12px', marginBottom: '4px', fontWeight: '600' }}>{l.nombre}:</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={cantidades[l.id]}
+                    onChange={(e) => setCantidades({ ...cantidades, [l.id]: e.target.value })}
+                    style={{ width: '100%', padding: '6px', borderRadius: '6px', color: '#000', fontWeight: '700' }}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {modo === 'placa' && (
+              <div style={{ marginBottom: '16px', backgroundColor: '#1f2937', padding: '14px', borderRadius: '12px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginBottom: '12px' }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', marginBottom: '6px' }}>1. Elegi la medida del producto:</label>
+                    <select value={formatoId} onChange={(e) => setFormatoId(e.target.value)} style={{ width: '100%', padding: '8px', borderRadius: '8px', color: '#000', fontWeight: '700' }}>
+                      {FORMATOS_PLACA.map((f) => <option key={f.id} value={f.id}>{f.nombre}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', marginBottom: '6px' }}>2. Subi el diseno limpio (sin QR):</label>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        if (e.target.files && e.target.files[0]) setFondoPlaca(URL.createObjectURL(e.target.files[0]));
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', paddingTop: '8px', borderTop: '1px solid #374151' }}>
+                  <label style={{ fontSize: '12px' }}>Izquierda / Derecha (%): <input type="number" value={qrPosX} onChange={(e) => setQrPosX(e.target.value)} style={{ width: '60px', padding: '4px', borderRadius: '4px', color: '#000' }} /></label>
+                  <label style={{ fontSize: '12px' }}>Arriba / Abajo (%): <input type="number" value={qrPosY} onChange={(e) => setQrPosY(e.target.value)} style={{ width: '60px', padding: '4px', borderRadius: '4px', color: '#000' }} /></label>
+                  <label style={{ fontSize: '12px' }}>Tamano QR (%): <input type="number" value={qrSizePct} onChange={(e) => setQrSizePct(e.target.value)} style={{ width: '60px', padding: '4px', borderRadius: '4px', color: '#000' }} /></label>
+                </div>
+              </div>
+            )}
+
+            <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+              <button onClick={generarLote} disabled={generando} style={{ padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#2563eb', color: '#fff', fontWeight: '800', cursor: 'pointer' }}>
+                {generando ? 'Generando...' : 'Generar ' + totalSeleccionado + ' codigos (#' + desdeStr + ' al #' + hastaStr + ')'}
+              </button>
+
+              {itemsGenerados.length > 0 && (
+                <button onClick={() => window.print()} style={{ padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#16a34a', color: '#fff', fontWeight: '800', cursor: 'pointer' }}>
+                  Imprimir / Guardar PDF (Tamano Real 100%)
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {modo === 'a3' && itemsGenerados.length > 0 && (
+        <div className="hoja-a3" style={{ width: '420mm', backgroundColor: '#ffffff', color: '#000000', margin: '0 auto', padding: '8mm', boxSizing: 'border-box', display: 'grid', gridTemplateColumns: 'repeat(14, 25mm)', gap: '3mm', justifyContent: 'center' }}>
+          {itemsGenerados.map((item) => (
+            <div key={item.codigo} style={{ width: '25mm', height: '25mm', border: '0.2mm solid #94a3b8', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0.8mm' }}>
+              <img src={item.img} alt={item.codigo} style={{ width: '20.5mm', height: '20.5mm', display: 'block' }} />
+              <span style={{ fontSize: '5.5pt', fontWeight: '700', fontFamily: 'monospace', lineHeight: 1, marginTop: '0.5mm' }}>#{item.codigo}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {modo === 'placa' && itemsGenerados.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4mm', justifyContent: 'center', backgroundColor: '#ffffff', padding: '6mm' }}>
+          {itemsGenerados.map((item) => (
+            <div key={item.codigo} style={{ position: 'relative', width: formatoActual.anchoMm + 'mm', height: formatoActual.altoMm + 'mm', border: '0.2mm solid #cbd5e1', overflow: 'hidden', pageBreakInside: 'avoid', boxSizing: 'border-box' }}>
+              {fondoPlaca && <img src={fondoPlaca} alt="Fondo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+              <img src={item.img} alt={item.codigo} style={{ position: 'absolute', left: qrPosX + '%', top: qrPosY + '%', transform: 'translate(-50%, -50%)', width: qrSizePct + '%' }} />
+              <span style={{ position: 'absolute', bottom: '2mm', right: '3mm', fontSize: '6pt', fontWeight: '700', color: '#475569', backgroundColor: 'rgba(255,255,255,0.85)', padding: '1px 4px', borderRadius: '3px' }}>#{item.codigo}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
