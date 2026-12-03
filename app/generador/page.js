@@ -17,15 +17,13 @@ const LOGOS_DISPONIBLES = [
 ];
 
 export default function GeneradorQR() {
-  const [modo, setModo] = useState('a3'); // 'a3' | 'placa' | 'individual'
+  const [modo, setModo] = useState('a3');
   const [colorQR, setColorQR] = useState('#000000');
 
-  // Individual
   const [codigoInd, setCodigoInd] = useState('0010');
   const [logoInd, setLogoInd] = useState('google');
   const previewRef = useRef(null);
 
-  // Lote A3 / Placas
   const [desde, setDesde] = useState(10);
   const [cantidades, setCantidades] = useState({
     google: 40,
@@ -43,7 +41,6 @@ export default function GeneradorQR() {
   const [itemsGenerados, setItemsGenerados] = useState([]);
   const [generando, setGenerando] = useState(false);
 
-  // Plantilla placa completa
   const [fondoPlaca, setFondoPlaca] = useState(null);
   const [qrPosY, setQrPosY] = useState(55);
   const [qrSizePct, setQrSizePct] = useState(32);
@@ -53,7 +50,6 @@ export default function GeneradorQR() {
     const c = size / 2;
     const esc = size / 2000;
 
-    // Fondo blanco circular con borde suave
     ctx.beginPath();
     ctx.arc(c, c, 265 * esc, 0, Math.PI * 2);
     ctx.fillStyle = '#ffffff';
@@ -121,7 +117,7 @@ export default function GeneradorQR() {
       ctx.arc(c, c, 145 * esc, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.font = 900 ${Math.round(230 * esc)}px sans-serif;
+      ctx.font = '900 ' + Math.round(230 * esc) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('f', c + 6 * esc, c + 18 * esc);
@@ -137,7 +133,6 @@ export default function GeneradorQR() {
       ctx.lineTo(c - 120 * esc, c + 125 * esc);
       ctx.lineTo(c - 42 * esc, c + 108 * esc);
       ctx.fill();
-      // Teléfono interior
       ctx.lineWidth = 22 * esc;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -149,7 +144,7 @@ export default function GeneradorQR() {
       ctx.arc(c, c, 145 * esc, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#25F4EE';
-      ctx.font = 900 ${Math.round(190 * esc)}px sans-serif;
+      ctx.font = '900 ' + Math.round(190 * esc) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('♪', c - 7 * esc, c + 4 * esc);
@@ -175,7 +170,7 @@ export default function GeneradorQR() {
       ctx.arc(c, c, 145 * esc, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.font = 900 ${Math.round(125 * esc)}px sans-serif;
+      ctx.font = '900 ' + Math.round(125 * esc) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('MP', c, c + 6 * esc);
@@ -196,7 +191,7 @@ export default function GeneradorQR() {
       ctx.arc(c, c, 145 * esc, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.font = 900 ${Math.round(95 * esc)}px sans-serif;
+      ctx.font = '900 ' + Math.round(95 * esc) + 'px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('MENÚ', c, c + 4 * esc);
@@ -206,7 +201,7 @@ export default function GeneradorQR() {
 
   const generarDataURL = async (codigoStr, logoTipo, size = 500) => {
     const canvas = document.createElement('canvas');
-    const urlCompleta = https://tapplus.com.ar{codigoStr};
+    const urlCompleta = 'https://tapplus.com.ar' + codigoStr;
     await QRCode.toCanvas(canvas, urlCompleta, {
       width: size,
       margin: 1,
@@ -221,7 +216,7 @@ export default function GeneradorQR() {
   useEffect(() => {
     if (modo !== 'individual' || !previewRef.current) return;
     const render = async () => {
-      const urlCompleta = https://tapplus.com.ar{codigoInd};
+      const urlCompleta = 'https://tapplus.com.ar' + codigoInd;
       await QRCode.toCanvas(previewRef.current, urlCompleta, {
         width: 300,
         margin: 2,
@@ -253,24 +248,14 @@ export default function GeneradorQR() {
   };
 
   const totalSeleccionado = Object.values(cantidades).reduce((a, b) => a + Number(b || 0), 0);
+  const hastaStr = String(Number(desde) + Math.max(0, totalSeleccionado - 1)).padStart(4, '0');
+  const desdeStr = String(desde).padStart(4, '0');
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#090d16', color: '#ffffff', fontFamily: 'sans-serif', padding: '24px' }}>
-      <style>{`
-        @media print {
-          body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
-          .no-print { display: none !important; }
-          .hoja-a3 {
-            width: 420mm !important;
-            min-height: 297mm !important;
-            padding: 8mm !important;
-            margin: 0 !important;
-            box-shadow: none !important;
-            background: #ffffff !important;
-          }
-          @page { size: A3 landscape; margin: 0; }
-        }
-      `}</style>
+      <style>
+        {'@media print { body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; } .no-print { display: none !important; } .hoja-a3 { width: 420mm !important; min-height: 297mm !important; padding: 8mm !important; margin: 0 !important; box-shadow: none !important; background: #ffffff !important; } @page { size: A3 landscape; margin: 0; } }'}
+      </style>
 
       <div className="no-print" style={{ maxWidth: '900px', margin: '0 auto 24px auto', backgroundColor: '#111827', border: '1px solid #3b82f6', borderRadius: '16px', padding: '24px' }}>
         <h1 style={{ fontSize: '24px', fontWeight: '900', textAlign: 'center', marginBottom: '16px' }}>
@@ -278,3 +263,4 @@ export default function GeneradorQR() {
         </h1>
 
         <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginBottom: '20px', flexWrap: 'wrap' }}>
+          <button onClick={() => setModo('a3')} style={{ padding: '10px 16px', borderRadius: '8px', border: 'none', fontWeight: '700', cursor: 'pointer', backgroundColor: modo === 'a3' ? '#3b82f6' : '#1f2937', color: '#fff' }}>
