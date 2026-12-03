@@ -201,7 +201,7 @@ export default function GeneradorQR() {
 
   const generarDataURL = async (codigoStr, logoTipo, size = 500) => {
     const canvas = document.createElement('canvas');
-    const urlCompleta = 'https://tapplus.com.ar' + codigoStr;
+   const urlCompleta = window.location.origin + String.fromCharCode(47) + 'p' + String.fromCharCode(47) + codigoStr;
     await QRCode.toCanvas(canvas, urlCompleta, {
       width: size,
       margin: 1,
@@ -216,7 +216,7 @@ export default function GeneradorQR() {
   useEffect(() => {
     if (modo !== 'individual' || !previewRef.current) return;
     const render = async () => {
-      const urlCompleta = 'https://tapplus.com.ar' + codigoInd;
+      const urlCompleta = window.location.origin + String.fromCharCode(47) + 'p' + String.fromCharCode(47) + codigoInd;
       await QRCode.toCanvas(previewRef.current, urlCompleta, {
         width: 300,
         margin: 2,
