@@ -17,6 +17,7 @@ const LOGOS_DISPONIBLES = [
 ];
 
 const FORMATOS_PLACA = [
+  { id: 'a3_8', nombre: 'Placa 9,8 x 14,2 cm (8 exactas por hoja A3)', anchoMm: 98, altoMm: 142 },
   { id: '10x15', nombre: 'Placa 10 x 15 cm', anchoMm: 100, altoMm: 150 },
   { id: '10x10', nombre: 'Calco 10 x 10 cm', anchoMm: 100, altoMm: 100 },
   { id: '6x9', nombre: 'Menú / Mini 6 x 9 cm', anchoMm: 60, altoMm: 90 },
@@ -30,25 +31,26 @@ export default function GeneradorQR() {
   const [logoInd, setLogoInd] = useState('google');
   const previewRef = useRef(null);
 
-  const [desde, setDesde] = useState(10);
+  const [desde, setDesde] = useState(150);
   const [cantidades, setCantidades] = useState({
-    google: 40,
-    instagram: 30,
-    facebook: 15,
-    whatsapp: 20,
-    tiktok: 10,
-    wifi: 10,
-    youtube: 5,
-    mercadopago: 10,
+    google: 1,
+    instagram: 1,
+    facebook: 1,
+    whatsapp: 1,
+    tiktok: 1,
+    wifi: 1,
+    youtube: 1,
+    mercadopago: 1,
     tienda: 0,
     menu: 0,
     ninguno: 0,
   });
+  const [fondosPorRed, setFondosPorRed] = useState({});
+  const [fondoGeneral, setFondoGeneral] = useState(null);
   const [itemsGenerados, setItemsGenerados] = useState([]);
   const [generando, setGenerando] = useState(false);
 
-  const [formatoId, setFormatoId] = useState('10x15');
-  const [fondoPlaca, setFondoPlaca] = useState(null);
+  const [formatoId, setFormatoId] = useState('a3_8');
   const [qrPosX, setQrPosX] = useState(50);
   const [qrPosY, setQrPosY] = useState(55);
   const [qrSizePct, setQrSizePct] = useState(34);
@@ -208,7 +210,6 @@ export default function GeneradorQR() {
     }
     ctx.restore();
   };
-
   const generarDataURL = async (codigoStr, logoTipo, size = 500) => {
     const canvas = document.createElement('canvas');
     const urlCompleta = window.location.origin + String.fromCharCode(47) + 'p' + String.fromCharCode(47) + codigoStr;
@@ -249,7 +250,8 @@ export default function GeneradorQR() {
       for (let i = 0; i < cant; i++) {
         const codigoStr = String(actual).padStart(4, '0');
         const img = await generarDataURL(codigoStr, item.id, 500);
-        lista.push({ codigo: codigoStr, logo: item.nombre, img });
+        const fondo = fondosPorRed[item.id] || fondoGeneral || null;
+        lista.push({ codigo: codigoStr, logo: item.nombre, img, fondo });
         actual++;
       }
     }
@@ -261,15 +263,13 @@ export default function GeneradorQR() {
   const hastaStr = String(Number(desde) + Math.max(0, totalSeleccionado - 1)).padStart(4, '0');
   const desdeStr = String(desde).padStart(4, '0');
 
-
-   
-     return (
+  return (
     <div style={{ minHeight: '100vh', backgroundColor: '#090d16', color: '#ffffff', fontFamily: 'sans-serif', padding: '24px' }}>
       <style>
-        {'@media print { body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; } .no-print { display: none !important; } .hoja-a3 { width: 420mm !important; min-height: 297mm !important; padding: 8mm !important; margin: 0 !important; box-shadow: none !important; background: #ffffff !important; } @page { size: A3 landscape; margin: 0; } }'}
+        {'@media print { body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; } .no-print { display: none !important; } .hoja-a3 { width: 420mm !important; min-height: 297mm !important; padding: 4mm !important; margin: 0 !important; box-shadow: none !important; background: #ffffff !important; } @page { size: A3 landscape; margin: 0; } }'}
       </style>
 
-      <div className="no-print" style={{ maxWidth: '900px', margin: '0 auto 24px auto', backgroundColor: '#111827', border: '1px solid #3b82f6', borderRadius: '16px', padding: '24px' }}>
+      <div className="no-print" style={{ maxWidth: '940px', margin: '0 auto 24px auto', backgroundColor: '#111827', border: '1px solid #3b82f6', borderRadius: '16px', padding: '24px' }}>
         <h1 style={{ fontSize: '24px', fontWeight: '900', textAlign: 'center', marginBottom: '16px' }}>
           Generador QR <span style={{ color: '#3b82f6' }}>TapPlus</span>
         </h1>
@@ -279,7 +279,7 @@ export default function GeneradorQR() {
             Planilla A3 Calcomanias (2,5 x 2,5 cm)
           </button>
           <button onClick={() => setModo('placa')} style={{ padding: '10px 16px', borderRadius: '8px', border: 'none', fontWeight: '700', cursor: 'pointer', backgroundColor: modo === 'placa' ? '#3b82f6' : '#1f2937', color: '#fff' }}>
-            Placas Completas (Stock)
+            Placas Completas en Hoja A3 (Stock)
           </button>
           <button onClick={() => setModo('individual')} style={{ padding: '10px 16px', borderRadius: '8px', border: 'none', fontWeight: '700', cursor: 'pointer', backgroundColor: modo === 'individual' ? '#3b82f6' : '#1f2937', color: '#fff' }}>
             QR Individual
@@ -311,27 +311,18 @@ export default function GeneradorQR() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px', marginBottom: '16px', backgroundColor: '#1f2937', padding: '14px', borderRadius: '12px' }}>
-              {LOGOS_DISPONIBLES.map((l) => (
-                <div key={l.id}>
-                  <label style={{ display: 'block', fontSize: '12px', marginBottom: '4px', fontWeight: '600' }}>{l.nombre}:</label>
-                  <input type="number" min="0" value={cantidades[l.id]} onChange={(e) => setCantidades({ ...cantidades, [l.id]: e.target.value })} style={{ width: '100%', padding: '6px', borderRadius: '6px', color: '#000', fontWeight: '700' }} />
-                </div>
-              ))}
-            </div>
-
             {modo === 'placa' && (
               <div style={{ marginBottom: '16px', backgroundColor: '#1f2937', padding: '14px', borderRadius: '12px' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginBottom: '12px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px', marginBottom: '12px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', marginBottom: '6px' }}>1. Elegi la medida del producto:</label>
+                    <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', marginBottom: '6px' }}>1. Medida del producto:</label>
                     <select value={formatoId} onChange={(e) => setFormatoId(e.target.value)} style={{ width: '100%', padding: '8px', borderRadius: '8px', color: '#000', fontWeight: '700' }}>
                       {FORMATOS_PLACA.map((f) => <option key={f.id} value={f.id}>{f.nombre}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', marginBottom: '6px' }}>2. Subi el diseno limpio (sin QR):</label>
-                    <input type="file" accept="image/*" onChange={(e) => { if (e.target.files && e.target.files[0]) setFondoPlaca(URL.createObjectURL(e.target.files[0])); }} />
+                    <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', marginBottom: '6px' }}>2. Diseño general (opcional si todas usan el mismo):</label>
+                    <input type="file" accept="image/*" onChange={(e) => { if (e.target.files && e.target.files[0]) setFondoGeneral(URL.createObjectURL(e.target.files[0])); }} />
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', paddingTop: '8px', borderTop: '1px solid #374151' }}>
@@ -342,42 +333,22 @@ export default function GeneradorQR() {
               </div>
             )}
 
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '10px', marginBottom: '16px', backgroundColor: '#1f2937', padding: '14px', borderRadius: '12px' }}>
+              {LOGOS_DISPONIBLES.map((l) => (
+                <div key={l.id} style={{ backgroundColor: '#111827', padding: '10px', borderRadius: '8px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: modo === 'placa' ? '6px' : '0' }}>
+                    <label style={{ fontSize: '13px', fontWeight: '700' }}>{l.nombre}:</label>
+                    <input type="number" min="0" value={cantidades[l.id]} onChange={(e) => setCantidades({ ...cantidades, [l.id]: e.target.value })} style={{ width: '65px', padding: '5px', borderRadius: '6px', color: '#000', fontWeight: '700' }} />
+                  </div>
+                  {modo === 'placa' && (
+                    <input type="file" accept="image/*" style={{ fontSize: '11px', width: '100%' }} onChange={(e) => { if (e.target.files && e.target.files[0]) setFondosPorRed({ ...fondosPorRed, [l.id]: URL.createObjectURL(e.target.files[0]) }); }} />
+                  )}
+                </div>
+              ))}
+            </div>
+
             <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
               <button onClick={generarLote} disabled={generando} style={{ padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#2563eb', color: '#fff', fontWeight: '800', cursor: 'pointer' }}>
                 {generando ? 'Generando...' : 'Generar ' + totalSeleccionado + ' codigos (#' + desdeStr + ' al #' + hastaStr + ')'}
               </button>
               {itemsGenerados.length > 0 && (
-                <button onClick={() => window.print()} style={{ padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#16a34a', color: '#fff', fontWeight: '800', cursor: 'pointer' }}>
-                  Imprimir / Guardar PDF (Tamano Real 100%)
-                </button>
-              )}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {modo === 'a3' && itemsGenerados.length > 0 && (
-        <div className="hoja-a3" style={{ width: '420mm', backgroundColor: '#ffffff', color: '#000000', margin: '0 auto', padding: '8mm', boxSizing: 'border-box', display: 'grid', gridTemplateColumns: 'repeat(14, 25mm)', gap: '3mm', justifyContent: 'center' }}>
-          {itemsGenerados.map((item) => (
-            <div key={item.codigo} style={{ width: '25mm', height: '25mm', border: '0.2mm solid #94a3b8', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0.8mm' }}>
-              <img src={item.img} alt={item.codigo} style={{ width: '20.5mm', height: '20.5mm', display: 'block' }} />
-              <span style={{ fontSize: '5.5pt', fontWeight: '700', fontFamily: 'monospace', lineHeight: 1, marginTop: '0.5mm' }}>#{item.codigo}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {modo === 'placa' && itemsGenerados.length > 0 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4mm', justifyContent: 'center', backgroundColor: '#ffffff', padding: '6mm' }}>
-          {itemsGenerados.map((item) => (
-            <div key={item.codigo} style={{ position: 'relative', width: formatoActual.anchoMm + 'mm', height: formatoActual.altoMm + 'mm', border: '0.2mm solid #cbd5e1', overflow: 'hidden', pageBreakInside: 'avoid', boxSizing: 'border-box' }}>
-              {fondoPlaca && <img src={fondoPlaca} alt="Fondo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
-              <img src={item.img} alt={item.codigo} style={{ position: 'absolute', left: qrPosX + '%', top: qrPosY + '%', transform: 'translate(-50%, -50%)', width: qrSizePct + '%' }} />
-              <span style={{ position: 'absolute', bottom: '2mm', right: '3mm', fontSize: '6pt', fontWeight: '700', color: '#475569', backgroundColor: 'rgba(255,255,255,0.85)', padding: '1px 4px', borderRadius: '3px' }}>#{item.codigo}</span>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
