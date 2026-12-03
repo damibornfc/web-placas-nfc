@@ -394,6 +394,6 @@ export default function GeneradorQR() {
       
 
 
-    </div>
+   
   );
 }
