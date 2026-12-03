@@ -352,3 +352,38 @@ export default function GeneradorQR() {
                 {generando ? 'Generando...' : 'Generar ' + totalSeleccionado + ' codigos (#' + desdeStr + ' al #' + hastaStr + ')'}
               </button>
               {itemsGenerados.length > 0 && (
+{itemsGenerados.length > 0 && (
+                <button onClick={() => window.print()} style={{ padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#16a34a', color: '#fff', fontWeight: '800', cursor: 'pointer' }}>
+                  Imprimir / Guardar PDF (Hoja A3 100%)
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {modo === 'a3' && itemsGenerados.length > 0 && (
+        <div className="hoja-a3" style={{ width: '420mm', backgroundColor: '#ffffff', color: '#000000', margin: '0 auto', padding: '8mm', boxSizing: 'border-box', display: 'grid', gridTemplateColumns: 'repeat(14, 25mm)', gap: '3mm', justifyContent: 'center' }}>
+          {itemsGenerados.map((item) => (
+            <div key={item.codigo} style={{ width: '25mm', height: '25mm', border: '0.2mm solid #94a3b8', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '0.8mm' }}>
+              <img src={item.img} alt={item.codigo} style={{ width: '20.5mm', height: '20.5mm', display: 'block' }} />
+              <span style={{ fontSize: '5.5pt', fontWeight: '700', fontFamily: 'monospace', lineHeight: 1, marginTop: '0.5mm' }}>#{item.codigo}</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {modo === 'placa' && itemsGenerados.length > 0 && (
+        <div className="hoja-a3" style={{ width: '420mm', backgroundColor: '#ffffff', color: '#000000', margin: '0 auto', padding: '4mm', boxSizing: 'border-box', display: 'flex', flexWrap: 'wrap', gap: '3mm', justifyContent: 'center', alignContent: 'flex-start' }}>
+          {itemsGenerados.map((item) => (
+            <div key={item.codigo} style={{ position: 'relative', width: formatoActual.anchoMm + 'mm', height: formatoActual.altoMm + 'mm', border: '0.2mm solid #cbd5e1', overflow: 'hidden', pageBreakInside: 'avoid', boxSizing: 'border-box' }}>
+              {item.fondo && <img src={item.fondo} alt="Fondo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+              <img src={item.img} alt={item.codigo} style={{ position: 'absolute', left: qrPosX + '%', top: qrPosY + '%', transform: 'translate(-50%, -50%)', width: qrSizePct + '%' }} />
+              <span style={{ position: 'absolute', bottom: '2mm', right: '3mm', fontSize: '6pt', fontWeight: '700', color: '#475569', backgroundColor: 'rgba(255,255,255,0.85)', padding: '1px 4px', borderRadius: '3px' }}>#{item.codigo}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
