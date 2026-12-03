@@ -351,7 +351,7 @@ export default function GeneradorQR() {
               <button onClick={generarLote} disabled={generando} style={{ padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#2563eb', color: '#fff', fontWeight: '800', cursor: 'pointer' }}>
                 {generando ? 'Generando...' : 'Generar ' + totalSeleccionado + ' codigos (#' + desdeStr + ' al #' + hastaStr + ')'}
               </button>
-              {itemsGenerados.length > 0 && (
+          
 {itemsGenerados.length > 0 && (
                 <button onClick={() => window.print()} style={{ padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#16a34a', color: '#fff', fontWeight: '800', cursor: 'pointer' }}>
                   Imprimir / Guardar PDF (Hoja A3 100%)
