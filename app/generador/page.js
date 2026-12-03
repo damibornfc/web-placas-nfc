@@ -263,12 +263,13 @@ export default function GeneradorQR() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#090d16', color: '#ffffff', fontFamily: 'sans-serif', padding: '24px' }}>
+     return (
+    <div style={{ minHeight: '100vh', backgroundColor: '#090d16', color: '#ffffff', fontFamily: 'sans-serif', padding: '24px' }}>
       <style>
         {'@media print { body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; } .no-print { display: none !important; } .hoja-a3 { width: 420mm !important; min-height: 297mm !important; padding: 8mm !important; margin: 0 !important; box-shadow: none !important; background: #ffffff !important; } @page { size: A3 landscape; margin: 0; } }'}
       </style>
 
       <div className="no-print" style={{ maxWidth: '900px', margin: '0 auto 24px auto', backgroundColor: '#111827', border: '1px solid #3b82f6', borderRadius: '16px', padding: '24px' }}>
-<div className="no-print" style={{ maxWidth: '900px', margin: '0 auto 24px auto', backgroundColor: '#111827', border: '1px solid #3b82f6', borderRadius: '16px', padding: '24px' }}>
         <h1 style={{ fontSize: '24px', fontWeight: '900', textAlign: 'center', marginBottom: '16px' }}>
           Generador QR <span style={{ color: '#3b82f6' }}>TapPlus</span>
         </h1>
@@ -294,7 +295,6 @@ export default function GeneradorQR() {
               {LOGOS_DISPONIBLES.map((l) => <option key={l.id} value={l.id}>{l.nombre}</option>)}
             </select>
             <canvas ref={previewRef} style={{ background: '#fff', padding: '10px', borderRadius: '12px' }} />
-            <p style={{ fontSize: '12px', color: '#9ca3af', marginTop: '8px' }}>Enlace: https://tapplus.com.ar{codigoInd}</p>
           </div>
         )}
 
@@ -315,13 +315,7 @@ export default function GeneradorQR() {
               {LOGOS_DISPONIBLES.map((l) => (
                 <div key={l.id}>
                   <label style={{ display: 'block', fontSize: '12px', marginBottom: '4px', fontWeight: '600' }}>{l.nombre}:</label>
-                  <input
-                    type="number"
-                    min="0"
-                    value={cantidades[l.id]}
-                    onChange={(e) => setCantidades({ ...cantidades, [l.id]: e.target.value })}
-                    style={{ width: '100%', padding: '6px', borderRadius: '6px', color: '#000', fontWeight: '700' }}
-                  />
+                  <input type="number" min="0" value={cantidades[l.id]} onChange={(e) => setCantidades({ ...cantidades, [l.id]: e.target.value })} style={{ width: '100%', padding: '6px', borderRadius: '6px', color: '#000', fontWeight: '700' }} />
                 </div>
               ))}
             </div>
@@ -337,16 +331,9 @@ export default function GeneradorQR() {
                   </div>
                   <div>
                     <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', marginBottom: '6px' }}>2. Subi el diseno limpio (sin QR):</label>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => {
-                        if (e.target.files && e.target.files[0]) setFondoPlaca(URL.createObjectURL(e.target.files[0]));
-                      }}
-                    />
+                    <input type="file" accept="image/*" onChange={(e) => { if (e.target.files && e.target.files[0]) setFondoPlaca(URL.createObjectURL(e.target.files[0])); }} />
                   </div>
                 </div>
-
                 <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', paddingTop: '8px', borderTop: '1px solid #374151' }}>
                   <label style={{ fontSize: '12px' }}>Izquierda / Derecha (%): <input type="number" value={qrPosX} onChange={(e) => setQrPosX(e.target.value)} style={{ width: '60px', padding: '4px', borderRadius: '4px', color: '#000' }} /></label>
                   <label style={{ fontSize: '12px' }}>Arriba / Abajo (%): <input type="number" value={qrPosY} onChange={(e) => setQrPosY(e.target.value)} style={{ width: '60px', padding: '4px', borderRadius: '4px', color: '#000' }} /></label>
@@ -359,7 +346,6 @@ export default function GeneradorQR() {
               <button onClick={generarLote} disabled={generando} style={{ padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#2563eb', color: '#fff', fontWeight: '800', cursor: 'pointer' }}>
                 {generando ? 'Generando...' : 'Generar ' + totalSeleccionado + ' codigos (#' + desdeStr + ' al #' + hastaStr + ')'}
               </button>
-
               {itemsGenerados.length > 0 && (
                 <button onClick={() => window.print()} style={{ padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#16a34a', color: '#fff', fontWeight: '800', cursor: 'pointer' }}>
                   Imprimir / Guardar PDF (Tamano Real 100%)
@@ -391,9 +377,7 @@ export default function GeneradorQR() {
             </div>
           ))}
         </div>
-      
-
-
-   
+      )}
+    </div>
   );
 }
