@@ -2,151 +2,279 @@
 import { useState, useEffect, useRef } from 'react';
 import QRCode from 'qrcode';
 
+const LOGOS_DISPONIBLES = [
+  { id: 'google', nombre: 'Reseñas de Google' },
+  { id: 'instagram', nombre: 'Instagram' },
+  { id: 'facebook', nombre: 'Facebook' },
+  { id: 'whatsapp', nombre: 'WhatsApp' },
+  { id: 'tiktok', nombre: 'TikTok' },
+  { id: 'wifi', nombre: 'Wi-Fi' },
+  { id: 'youtube', nombre: 'YouTube' },
+  { id: 'mercadopago', nombre: 'Mercado Pago' },
+  { id: 'tienda', nombre: 'Tienda online' },
+  { id: 'menu', nombre: 'Menú digital' },
+  { id: 'ninguno', nombre: 'Sin logo' },
+];
+
 export default function GeneradorQR() {
-  const [codigo, setCodigo] = useState('0001');
-  const [logoTipo, setLogoTipo] = useState('wifi');
+  const [modo, setModo] = useState('a3'); // 'a3' | 'placa' | 'individual'
   const [colorQR, setColorQR] = useState('#000000');
+
+  // Individual
+  const [codigoInd, setCodigoInd] = useState('0010');
+  const [logoInd, setLogoInd] = useState('google');
   const previewRef = useRef(null);
 
-  const urlCompleta = 'https:' + '//' + 'www.' + 'tapplus.' + 'com.ar/p/' + (codigo.trim() || '0001');
+  // Lote A3 / Placas
+  const [desde, setDesde] = useState(10);
+  const [cantidades, setCantidades] = useState({
+    google: 40,
+    instagram: 30,
+    facebook: 15,
+    whatsapp: 20,
+    tiktok: 10,
+    wifi: 10,
+    youtube: 5,
+    mercadopago: 10,
+    tienda: 0,
+    menu: 0,
+    ninguno: 0,
+  });
+  const [itemsGenerados, setItemsGenerados] = useState([]);
+  const [generando, setGenerando] = useState(false);
 
-  const dibujarQR = async (canvas, size) => {
-    await QRCode.toCanvas(canvas, urlCompleta, {
-      width: size,
-      margin: 2,
-      errorCorrectionLevel: 'H',
-      color: { dark: colorQR, light: '#ffffff' }
-    });
+  // Plantilla placa completa
+  const [fondoPlaca, setFondoPlaca] = useState(null);
+  const [qrPosY, setQrPosY] = useState(55);
+  const [qrSizePct, setQrSizePct] = useState(32);
 
-    const ctx = canvas.getContext('2d');
+  const dibujarLogoCentro = (ctx, size, logoTipo) => {
+    if (logoTipo === 'ninguno') return;
     const c = size / 2;
     const esc = size / 2000;
 
+    // Fondo blanco circular con borde suave
     ctx.beginPath();
-    ctx.arc(c, c, 260 * esc, 0, Math.PI * 2);
+    ctx.arc(c, c, 265 * esc, 0, Math.PI * 2);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
     ctx.lineWidth = 14 * esc;
     ctx.strokeStyle = '#e2e8f0';
     ctx.stroke();
 
+    ctx.save();
     if (logoTipo === 'wifi') {
       ctx.strokeStyle = '#0284c7';
       ctx.fillStyle = '#0284c7';
       ctx.lineCap = 'round';
       ctx.lineWidth = 28 * esc;
-      ctx.beginPath(); ctx.arc(c, c + 85 * esc, 65 * esc, Math.PI * 1.22, Math.PI * 1.78); ctx.stroke();
-      ctx.beginPath(); ctx.arc(c, c + 85 * esc, 110 * esc, Math.PI * 1.22, Math.PI * 1.78); ctx.stroke();
-      ctx.beginPath(); ctx.arc(c, c + 85 * esc, 155 * esc, Math.PI * 1.22, Math.PI * 1.78); ctx.stroke();
-      ctx.beginPath(); ctx.arc(c, c + 85 * esc, 22 * esc, 0, Math.PI * 2); ctx.fill();
+      [65, 110, 155].forEach((r) => {
+        ctx.beginPath();
+        ctx.arc(c, c + 85 * esc, r * esc, Math.PI * 1.22, Math.PI * 1.78);
+        ctx.stroke();
+      });
+      ctx.beginPath();
+      ctx.arc(c, c + 85 * esc, 22 * esc, 0, Math.PI * 2);
+      ctx.fill();
     } else if (logoTipo === 'google') {
       const r = 115 * esc;
-      ctx.lineWidth = 48 * esc;
+      ctx.lineWidth = 46 * esc;
       ctx.lineCap = 'butt';
       ctx.strokeStyle = '#EA4335';
-      ctx.beginPath(); ctx.arc(c, c, r, Math.PI * 1.15, Math.PI * 1.78); ctx.stroke();
-      ctx.strokeStyle = '#FBBC05';
-      ctx.beginPath(); ctx.arc(c, c, r, Math.PI * 0.85, Math.PI * 1.15); ctx.stroke();
-      ctx.strokeStyle = '#34A853';
-      ctx.beginPath(); ctx.arc(c, c, r, Math.PI * 0.22, Math.PI * 0.85); ctx.stroke();
-      ctx.strokeStyle = '#4285F4';
-      ctx.beginPath(); ctx.arc(c, c, r, 0, Math.PI * 0.22); ctx.stroke();
-      ctx.fillStyle = '#4285F4';
-      ctx.fillRect(c - 10 * esc, c - 24 * esc, r + 34 * esc, 48 * esc);
-    } else if (logoTipo === 'instagram') {
-      const b = 250 * esc;
-      const x = c - b / 2;
-      const y = c - b / 2;
-      const g = ctx.createLinearGradient(x, y + b, x + b, y);
-      g.addColorStop(0, '#f09433');
-      g.addColorStop(0.5, '#dc2743');
-      g.addColorStop(1, '#bc1888');
-      ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.roundRect(x, y, b, b, 60 * esc);
+      ctx.arc(c, c, r, Math.PI * 1.15, Math.PI * 1.78);
+      ctx.stroke();
+      ctx.strokeStyle = '#FBBC05';
+      ctx.beginPath();
+      ctx.arc(c, c, r, Math.PI * 0.85, Math.PI * 1.15);
+      ctx.stroke();
+      ctx.strokeStyle = '#34A853';
+      ctx.beginPath();
+      ctx.arc(c, c, r, Math.PI * 0.22, Math.PI * 0.85);
+      ctx.stroke();
+      ctx.strokeStyle = '#4285F4';
+      ctx.beginPath();
+      ctx.arc(c, c, r, -Math.PI * 0.05, Math.PI * 0.22);
+      ctx.stroke();
+      ctx.fillStyle = '#4285F4';
+      ctx.fillRect(c, c - 22 * esc, r + 22 * esc, 44 * esc);
+    } else if (logoTipo === 'instagram') {
+      const grad = ctx.createLinearGradient(c - 120 * esc, c + 120 * esc, c + 120 * esc, c - 120 * esc);
+      grad.addColorStop(0, '#f09433');
+      grad.addColorStop(0.5, '#dc2743');
+      grad.addColorStop(1, '#bc1888');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 26 * esc;
+      ctx.beginPath();
+      ctx.roundRect(c - 115 * esc, c - 115 * esc, 230 * esc, 230 * esc, 55 * esc);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(c, c, 55 * esc, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#dc2743';
+      ctx.beginPath();
+      ctx.arc(c + 68 * esc, c - 68 * esc, 16 * esc, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (logoTipo === 'facebook') {
+      ctx.fillStyle = '#1877F2';
+      ctx.beginPath();
+      ctx.arc(c, c, 145 * esc, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 900 ${Math.round(230 * esc)}px sans-serif;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('f', c + 6 * esc, c + 18 * esc);
+    } else if (logoTipo === 'whatsapp') {
+      ctx.strokeStyle = '#25D366';
+      ctx.fillStyle = '#25D366';
+      ctx.lineWidth = 26 * esc;
+      ctx.beginPath();
+      ctx.arc(c, c, 115 * esc, Math.PI * 0.72, Math.PI * 2.58);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(c - 75 * esc, c + 88 * esc);
+      ctx.lineTo(c - 120 * esc, c + 125 * esc);
+      ctx.lineTo(c - 42 * esc, c + 108 * esc);
+      ctx.fill();
+      // Teléfono interior
+      ctx.lineWidth = 22 * esc;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(c + 12 * esc, c - 12 * esc, 58 * esc, Math.PI * 0.55, Math.PI * 1.15);
+      ctx.stroke();
+    } else if (logoTipo === 'tiktok') {
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.arc(c, c, 145 * esc, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#25F4EE';
+      ctx.font = 900 ${Math.round(190 * esc)}px sans-serif;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('♪', c - 7 * esc, c + 4 * esc);
+      ctx.fillStyle = '#FE2C55';
+      ctx.fillText('♪', c + 7 * esc, c + 12 * esc);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('♪', c, c + 8 * esc);
+    } else if (logoTipo === 'youtube') {
+      ctx.fillStyle = '#FF0000';
+      ctx.beginPath();
+      ctx.roundRect(c - 140 * esc, c - 98 * esc, 280 * esc, 196 * esc, 45 * esc);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(c - 38 * esc, c - 52 * esc);
+      ctx.lineTo(c + 62 * esc, c);
+      ctx.lineTo(c - 38 * esc, c + 52 * esc);
+      ctx.closePath();
+      ctx.fill();
+    } else if (logoTipo === 'mercadopago') {
+      ctx.fillStyle = '#009EE3';
+      ctx.beginPath();
+      ctx.arc(c, c, 145 * esc, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 900 ${Math.round(125 * esc)}px sans-serif;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('MP', c, c + 6 * esc);
+    } else if (logoTipo === 'tienda') {
+      ctx.fillStyle = '#7c3aed';
+      ctx.beginPath();
+      ctx.arc(c, c, 145 * esc, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 20 * esc;
-      ctx.beginPath(); ctx.arc(c, c, 62 * esc, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.arc(c + 78 * esc, c - 78 * esc, 16 * esc, 0, Math.PI * 2); ctx.fill();
-   } else if (logoTipo === 'whatsapp') {
-      ctx.beginPath(); ctx.arc(c, c, 130 * esc, 0, Math.PI * 2); ctx.fillStyle = '#25d366'; ctx.fill();
-      ctx.font = '900 ' + Math.round(130 * esc) + 'px Arial, sans-serif';
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('WA', c, c + 6 * esc);
-    } else if (logoTipo === 'tienda') {
-      ctx.beginPath(); ctx.arc(c, c, 130 * esc, 0, Math.PI * 2); ctx.fillStyle = '#f59e0b'; ctx.fill();
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 18 * esc;
-      ctx.strokeRect(c - 65 * esc, c - 35 * esc, 130 * esc, 100 * esc);
-      ctx.beginPath(); ctx.arc(c, c - 35 * esc, 38 * esc, Math.PI, 0); ctx.stroke();
+      ctx.strokeRect(c - 68 * esc, c - 35 * esc, 136 * esc, 105 * esc);
+      ctx.beginPath();
+      ctx.arc(c, c - 35 * esc, 38 * esc, Math.PI, 0);
+      ctx.stroke();
     } else if (logoTipo === 'menu') {
-      ctx.beginPath(); ctx.arc(c, c, 130 * esc, 0, Math.PI * 2); ctx.fillStyle = '#ef4444'; ctx.fill();
-      ctx.font = '900 ' + Math.round(92 * esc) + 'px Arial, sans-serif';
+      ctx.fillStyle = '#ea580c';
+      ctx.beginPath();
+      ctx.arc(c, c, 145 * esc, 0, Math.PI * 2);
+      ctx.fill();
       ctx.fillStyle = '#ffffff';
+      ctx.font = 900 ${Math.round(95 * esc)}px sans-serif;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('MENÚ', c, c + 4 * esc);
-    } else if (logoTipo === 'tiktok') {
-      ctx.beginPath(); ctx.arc(c, c, 130 * esc, 0, Math.PI * 2); ctx.fillStyle = '#090d16'; ctx.fill();
-      ctx.font = '900 ' + Math.round(135 * esc) + 'px Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#25F4EE'; ctx.fillText('♪', c - 6 * esc, c + 2 * esc);
-      ctx.fillStyle = '#FE2C55'; ctx.fillText('♪', c + 6 * esc, c + 8 * esc);
-      ctx.fillStyle = '#ffffff'; ctx.fillText('♪', c, c + 5 * esc);
     }
+    ctx.restore();
+  };
+
+  const generarDataURL = async (codigoStr, logoTipo, size = 500) => {
+    const canvas = document.createElement('canvas');
+    const urlCompleta = https://tapplus.com.ar{codigoStr};
+    await QRCode.toCanvas(canvas, urlCompleta, {
+      width: size,
+      margin: 1,
+      errorCorrectionLevel: 'H',
+      color: { dark: colorQR, light: '#ffffff' },
+    });
+    const ctx = canvas.getContext('2d');
+    dibujarLogoCentro(ctx, size, logoTipo);
+    return canvas.toDataURL('image/png');
   };
 
   useEffect(() => {
-    if (previewRef.current) dibujarQR(previewRef.current, 320);
-  }, [codigo, logoTipo, colorQR]);
+    if (modo !== 'individual' || !previewRef.current) return;
+    const render = async () => {
+      const urlCompleta = https://tapplus.com.ar{codigoInd};
+      await QRCode.toCanvas(previewRef.current, urlCompleta, {
+        width: 300,
+        margin: 2,
+        errorCorrectionLevel: 'H',
+        color: { dark: colorQR, light: '#ffffff' },
+      });
+      const ctx = previewRef.current.getContext('2d');
+      dibujarLogoCentro(ctx, 300, logoInd);
+    };
+    render();
+  }, [codigoInd, logoInd, colorQR, modo]);
 
-  const descargarQR = async () => {
-    const canvas = document.createElement('canvas');
-    await dibujarQR(canvas, 2000);
-    const a = document.createElement('a');
-    a.download = 'QR-' + (codigo.trim() || '0001') + '-' + logoTipo.toUpperCase() + '-TapPlus.png';
-    a.href = canvas.toDataURL('image/png');
-    a.click();
+  const generarLote = async () => {
+    setGenerando(true);
+    const lista = [];
+    let actual = Number(desde);
+
+    for (const item of LOGOS_DISPONIBLES) {
+      const cant = Number(cantidades[item.id] || 0);
+      for (let i = 0; i < cant; i++) {
+        const codigoStr = String(actual).padStart(4, '0');
+        const img = await generarDataURL(codigoStr, item.id, 500);
+        lista.push({ codigo: codigoStr, logo: item.nombre, img });
+        actual++;
+      }
+    }
+    setItemsGenerados(lista);
+    setGenerando(false);
   };
 
+  const totalSeleccionado = Object.values(cantidades).reduce((a, b) => a + Number(b || 0), 0);
+
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#090d16', color: '#ffffff', fontFamily: 'sans-serif', padding: '40px 20px' }}>
-      <div style={{ maxWidth: '460px', margin: '0 auto', backgroundColor: '#111827', border: '1px solid #38bdf8', borderRadius: '20px', padding: '26px' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#090d16', color: '#ffffff', fontFamily: 'sans-serif', padding: '24px' }}>
+      <style>{`
+        @media print {
+          body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+          .no-print { display: none !important; }
+          .hoja-a3 {
+            width: 420mm !important;
+            min-height: 297mm !important;
+            padding: 8mm !important;
+            margin: 0 !important;
+            box-shadow: none !important;
+            background: #ffffff !important;
+          }
+          @page { size: A3 landscape; margin: 0; }
+        }
+      `}</style>
+
+      <div className="no-print" style={{ maxWidth: '900px', margin: '0 auto 24px auto', backgroundColor: '#111827', border: '1px solid #3b82f6', borderRadius: '16px', padding: '24px' }}>
         <h1 style={{ fontSize: '24px', fontWeight: '900', textAlign: 'center', marginBottom: '16px' }}>
-          Generador QR <span style={{ color: '#38bdf8' }}>TapPlus</span>
+          Generador QR <span style={{ color: '#3b82f6' }}>TapPlus</span>
         </h1>
-        <label style={{ display: 'block', marginBottom: '14px', fontWeight: '700' }}>
-          Número de placa / chip (ej: 0001):
-          <input type="text" value={codigo} onChange={(e) => setCodigo(e.target.value)} style={{ width: '100%', padding: '12px', marginTop: '6px', borderRadius: '10px', border: '1px solid #334155', backgroundColor: '#090d16', color: '#fff', fontSize: '18px', fontWeight: '800', textAlign: 'center' }} />
-        </label>
-      <label style={{ display: 'block', marginBottom: '14px', fontWeight: '700' }}>
-          Logo central del QR:
-          <select value={logoTipo} onChange={(e) => setLogoTipo(e.target.value)} style={{ width: '100%', padding: '12px', marginTop: '6px', borderRadius: '10px', border: '1px solid #334155', backgroundColor: '#090d16', color: '#fff', fontSize: '15px', fontWeight: '700' }}>
-            <option value="wifi">Wi-Fi</option>
-            <option value="google">Google Reseñas</option>
-            <option value="instagram">Instagram</option>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="tienda">Tienda Online</option>
-            <option value="menu">Menú Digital</option>
-            <option value="tiktok">TikTok</option>
-          </select>
-        </label>
-        <label style={{ display: 'block', marginBottom: '16px', fontWeight: '700' }}>
-          Color del QR:
-          <input type="color" value={colorQR} onChange={(e) => setColorQR(e.target.value)} style={{ width: '100%', height: '42px', marginTop: '6px', borderRadius: '10px', border: '1px solid #334155', backgroundColor: '#090d16' }} />
-        </label>
-        <div style={{ textAlign: 'center', backgroundColor: '#ffffff', padding: '14px', borderRadius: '12px', marginBottom: '16px' }}>
-          <canvas ref={previewRef} style={{ margin: '0 auto', maxWidth: '220px', height: 'auto' }} />
-          <div style={{ color: '#090d16', fontSize: '12px', fontWeight: '700', marginTop: '8px' }}>{urlCompleta}</div>
-        </div>
-        <button onClick={descargarQR} style={{ width: '100%', padding: '15px', backgroundColor: '#38bdf8', color: '#090d16', fontWeight: '900', fontSize: '16px', border: 'none', borderRadius: '12px', cursor: 'pointer' }}>
-          Descargar QR con Logo (2000x2000 px)
-        </button>
-      </div>
-    </div>
-  );
-}
+
+        <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', marginBottom: '20px', flexWrap: 'wrap' }}>
