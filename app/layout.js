@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/react';
+
 export const metadata = {
   metadataBase: new URL('https://tapplus.com.ar'),
   title: 'TapPlus | Tarjetas y Placas NFC + QR para Reseñas de Google en Argentina',
@@ -89,6 +91,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <Analytics />
       </body>
     </html>
   );
