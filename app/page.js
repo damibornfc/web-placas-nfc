@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { supabase } from '../lib/supabase';
 
 export default function Home() {
   const [codigo, setCodigo] = useState('');
@@ -8,8 +9,40 @@ export default function Home() {
   const [catalogoActivo, setCatalogoActivo] = useState(null);
   const [cicloPlan, setCicloPlan] = useState('mensual');
   const [faqAbierta, setFaqAbierta] = useState(0);
+  const [codigoIa, setCodigoIa] = useState('');
+  const [whatsappIa, setWhatsappIa] = useState('');
+  const [guardandoIa, setGuardandoIa] = useState(false);
   const router = useRouter();
 
+  const handleConfigurar = (e) => {
+    e.preventDefault();
+    const limpio = codigo.trim();
+    if (limpio) {
+      router.push('/p/' + limpio + '?editar=1');
+    }
+  };
+
+  const handleActivarPlanIa = async (e) => {
+    e.preventDefault();
+    const codLimpio = codigoIa.trim();
+    const telLimpio = whatsappIa.trim();
+    if (!codLimpio || !telLimpio) {
+      alert('Completá tu código de placa/tarjeta y tu WhatsApp para continuar.');
+      return;
+    }
+    setGuardandoIa(true);
+    await supabase
+      .from('placas')
+      .update({
+        whatsapp_contacto: telLimpio,
+        plan_activo: 'ia'
+      })
+      .eq('codigo', codLimpio);
+
+    setGuardandoIa(false);
+    const linkMp = cicloPlan === 'mensual' ? 'https://mpago.la' : 'https://mpago.la';
+    window.open(linkMp, '_blank', 'noopener,noreferrer');
+  };
   const handleConfigurar = (e) => {
     e.preventDefault();
     const limpio = codigo.trim();
@@ -591,6 +624,47 @@ return (
                   <p style={{ fontSize: '12px', color: '#94a3b8', textAlign: 'center', marginTop: '10px', lineHeight: '1.4' }}>
   ¿Desde el celular? Si te abre el inicio de la app, mantén presionado el botón y elige <b>"Abrir en una pestaña nueva"</b>.
 </p>
+            </div>
+    <div style={{ backgroundColor: '#111827', border: '2px solid #a855f7', borderRadius: '20px', padding: '26px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div>
+                <span style={{ fontSize: '12px', fontWeight: '800', color: '#c084fc', textTransform: 'uppercase' }}>Piloto Automático • Tope de Gama</span>
+                <h3 style={{ fontSize: '24px', fontWeight: '900', color: '#ffffff', margin: '6px 0' }}>TapPlus IA</h3>
+                <div style={{ fontSize: '34px', fontWeight: '900', color: '#c084fc', marginBottom: '16px' }}>
+                  {cicloPlan === 'mensual' ? '$12.000' : '$120.000'} <span style={{ fontSize: '14px', color: '#cbd5e1', fontWeight: '600' }}>{cicloPlan === 'mensual' ? '/ mes' : '/ año'}</span>
+                </div>
+                <p style={{ fontSize: '14px', color: '#ffffff', marginBottom: '10px' }}>✓ Respuestas automáticas con IA en Google Reseñas 24/7</p>
+                <p style={{ fontSize: '14px', color: '#ffffff', marginBottom: '10px' }}>✓ Reporte mensual automático por WhatsApp con tus métricas</p>
+                <p style={{ fontSize: '14px', color: '#cbd5e1', marginBottom: '20px' }}>✓ Todo lo incluido en TapPlus Pro y Full Care</p>
+              </div>
+
+              <form onSubmit={handleActivarPlanIa} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <input
+                  type="text"
+                  required
+                  placeholder="Tu código (ej: 0001 o T0001)"
+                  value={codigoIa}
+                  onChange={(e) => setCodigoIa(e.target.value)}
+                  style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #334155', backgroundColor: '#090d16', color: '#ffffff', fontSize: '13px', fontWeight: '700' }}
+                />
+                <input
+                  type="tel"
+                  required
+                  placeholder="Tu WhatsApp (ej: 2954...)"
+                  value={whatsappIa}
+                  onChange={(e) => setWhatsappIa(e.target.value)}
+                  style={{ padding: '10px 12px', borderRadius: '10px', border: '1px solid #334155', backgroundColor: '#090d16', color: '#ffffff', fontSize: '13px', fontWeight: '700' }}
+                />
+                <button
+                  type="submit"
+                  disabled={guardandoIa}
+                  style={{ display: 'block', width: '100%', textAlign: 'center', backgroundColor: '#a855f7', color: '#ffffff', padding: '12px', borderRadius: '12px', fontWeight: '800', border: 'none', cursor: 'pointer', fontSize: '14px', marginTop: '4px' }}
+                >
+                  {guardandoIa ? 'Guardando datos...' : 'Activar Plan IA'}
+                </button>
+              </form>
+              <p style={{ fontSize: '12px', color: '#94a3b8', textAlign: 'center', marginTop: '10px', lineHeight: '1.4' }}>
+                Guardamos tu WhatsApp automáticamente para enviarte el reporte mensual.
+              </p>
             </div>
           </div>
         </section>
