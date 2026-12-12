@@ -347,7 +347,7 @@ const [mostrarFiltroResena, setMostrarFiltroResena] = useState(false);
             <div style={{ fontSize: '12px', fontWeight: '800', color: '#0284c7' }}>Completá los botones que quieras mostrar (los vacíos se ocultan):</div>
             <input type="text" placeholder="Link Reseñas de Google (opcional)" value={linkGoogle} onChange={(e) => setLinkGoogle(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
             <input type="text" placeholder="Link de Instagram (opcional)" value={linkInstagram} onChange={(e) => setLinkInstagram(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
-            <input type="text" placeholder="Link de WhatsApp ej: wa.me/549... (opcional)" value={linkWhatsapp} onChange={(e) => setLinkWhatsapp(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
+           <input type="text" placeholder="WhatsApp ej: 5492954... (obligatorio p/ recibir reseñas de 1-3★)" value={linkWhatsapp} onChange={(e) => setLinkWhatsapp(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
             <input type="text" placeholder="Link de Menú Digital o Web (opcional)" value={linkMenu} onChange={(e) => setLinkMenu(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
             <input type="text" placeholder="Link de respaldo cuando venza Pro (ej: Google)" value={urlDestino} onChange={(e) => setUrlDestino(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
           </div>
