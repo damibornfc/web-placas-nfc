@@ -43,13 +43,7 @@ export default function Home() {
     const linkMp = cicloPlan === 'mensual' ? 'https://mpago.la' : 'https://mpago.la';
     window.open(linkMp, '_blank', 'noopener,noreferrer');
   };
-  const handleConfigurar = (e) => {
-    e.preventDefault();
-    const limpio = codigo.trim();
-    if (limpio) {
-      router.push('/p/' + limpio + '?editar=1');
-    }
-  };
+
 const packs = [
     {
       categoria: 'local',
