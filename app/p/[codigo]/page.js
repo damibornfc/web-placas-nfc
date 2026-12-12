@@ -22,7 +22,9 @@ function ContenidoPlaca() {
   const [linkMenu, setLinkMenu] = useState('');
   const [nuevoPin, setNuevoPin] = useState('');
   const [mensaje, setMensaje] = useState('');
-
+const [mostrarFiltroResena, setMostrarFiltroResena] = useState(false);
+  const [estrellasElegidas, setEstrellasElegidas] = useState(0);
+  const [comentarioPrivado, setComentarioPrivado] = useState('');
   useEffect(() => {
     async function cargarPlaca() {
       const { data, error } = await supabase
@@ -173,10 +175,78 @@ function ContenidoPlaca() {
         <h2 style={{ fontSize: '22px', fontWeight: '900', marginBottom: '6px' }}>¡Gracias por visitarnos!</h2>
         <p style={{ color: '#94a3b8', fontSize: '14px', marginBottom: '22px' }}>Elegí cómo querés conectar con nosotros</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          {placa.link_google && (
-            <a href={formatearUrl(placa.link_google)} style={{ display: 'block', padding: '14px', backgroundColor: '#38bdf8', color: '#090d16', fontWeight: '800', borderRadius: '12px', textDecoration: 'none' }}>
+         {placa.link_google && !mostrarFiltroResena && (
+            <button
+              type="button"
+              onClick={() => setMostrarFiltroResena(true)}
+              style={{ display: 'block', width: '100%', padding: '14px', backgroundColor: '#38bdf8', color: '#090d16', fontWeight: '800', borderRadius: '12px', border: 'none', fontSize: '15px', cursor: 'pointer' }}
+            >
               ⭐ Dejanos tu Reseña en Google
-            </a>
+            </button>
+          )}
+
+          {placa.link_google && mostrarFiltroResena && (
+            <div style={{ backgroundColor: '#1e293b', padding: '16px', borderRadius: '14px', border: '1px solid #38bdf8', textAlign: 'center' }}>
+              <div style={{ fontSize: '15px', fontWeight: '800', marginBottom: '10px', color: '#ffffff' }}>
+                ¿Cómo fue tu experiencia hoy?
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginBottom: '12px' }}>
+                {[1, 2, 3, 4, 5].map((num) => (
+                  <button
+                    key={num}
+                    type="button"
+                    onClick={() => {
+                      if (num >= 4) {
+                        window.location.href = formatearUrl(placa.link_google);
+                      } else {
+                        setEstrellasElegidas(num);
+                      }
+                    }}
+                    style={{
+                      padding: '8px 12px',
+                      borderRadius: '10px',
+                      border: '1px solid #38bdf8',
+                      backgroundColor: estrellasElegidas === num ? '#38bdf8' : '#0f172a',
+                      color: estrellasElegidas === num ? '#090d16' : '#facc15',
+                      fontWeight: '900',
+                      fontSize: '15px',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {num}★
+                  </button>
+                ))}
+              </div>
+
+              {estrellasElegidas > 0 && estrellasElegidas <= 3 && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '8px' }}>
+                  <textarea
+                    rows={3}
+                    placeholder="Contanos qué pasó para que podamos mejorar..."
+                    value={comentarioPrivado}
+                    onChange={(e) => setComentarioPrivado(e.target.value)}
+                    style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #334155', backgroundColor: '#0f172a', color: '#ffffff', fontSize: '13px' }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const telLimpio = (placa.link_whatsapp || '').replace(/\D/g, '');
+                      if (telLimpio) {
+                        const msg = encodeURIComponent(Hola, califiqué con ${estrellasElegidas} estrellas y quería comentarles: ${comentarioPrivado});
+                        window.location.href = https://wa.me{telLimpio}?text=${msg};
+                      } else {
+                        alert('¡Muchas gracias por tu comentario! Lo tendremos en cuenta para mejorar.');
+                        setMostrarFiltroResena(false);
+                        setEstrellasElegidas(0);
+                      }
+                    }}
+                    style={{ padding: '10px', backgroundColor: '#25d366', color: '#090d16', fontWeight: '800', borderRadius: '8px', border: 'none', cursor: 'pointer', fontSize: '13px' }}
+                  >
+                    Enviar comentario privado
+                  </button>
+                </div>
+              )}
+            </div>
           )}
           {placa.link_instagram && (
             <a href={formatearUrl(placa.link_instagram)} style={{ display: 'block', padding: '14px', background: 'linear-gradient(45deg, #f09433, #dc2743, #bc1888)', color: '#ffffff', fontWeight: '800', borderRadius: '12px', textDecoration: 'none' }}>
