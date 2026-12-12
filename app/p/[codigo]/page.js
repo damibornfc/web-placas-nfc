@@ -232,8 +232,8 @@ const [mostrarFiltroResena, setMostrarFiltroResena] = useState(false);
                     onClick={() => {
                       const telLimpio = (placa.link_whatsapp || '').replace(/\D/g, '');
                       if (telLimpio) {
-                        const msg = encodeURIComponent(Hola, califiqué con ${estrellasElegidas} estrellas y quería comentarles: ${comentarioPrivado});
-                        window.location.href = https://wa.me{telLimpio}?text=${msg};
+                        const msg = encodeURIComponent('Hola, califiqué con ' + estrellasElegidas + ' estrellas y quería comentarles: ' + comentarioPrivado);
+                        window.location.href = 'https://wa.me/' + telLimpio + '?text=' + msg;
                       } else {
                         alert('¡Muchas gracias por tu comentario! Lo tendremos en cuenta para mejorar.');
                         setMostrarFiltroResena(false);
