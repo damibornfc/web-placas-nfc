@@ -190,6 +190,48 @@ const packs = [
       botones: [
         { texto: 'Mercado Pago 50 Mini Acrílicos ($628.460)', url: 'https://mpago.la' }
       ]
+    },
+  {
+      categoria: 'tarjetas',
+      badge: 'Impresión 300g • 8 × 5 cm',
+      cantidad: '×100',
+      titulo: 'Pack 100 Tarjetas Personales con QR',
+      subtitulo: 'Diseño con tu logo • Papel ilustración 300g • QR editable con PIN',
+      precio: '$40.000',
+      unitario: 'Transf. / Efectivo ($400 c/u)',
+      ganancia: '',
+      recupero: 'Cambiá el destino del QR (WhatsApp, IG, Reseñas) sin reimprimir.',
+      botones: [
+        { texto: 'Mercado Pago 100 Tarjetas ($47.600)', url: 'https://mpago.la' }
+      ]
+    },
+    {
+      categoria: 'tarjetas',
+      badge: 'Más elegido • 8 × 5 cm',
+      cantidad: '×250',
+      titulo: 'Pack 250 Tarjetas Personales con QR',
+      subtitulo: 'Diseño con tu logo • Papel ilustración 300g • QR editable con PIN',
+      precio: '$85.000',
+      unitario: 'Transf. / Efectivo ($340 c/u)',
+      ganancia: '',
+      recupero: 'Ideal para comercios, profesionales y equipos de venta.',
+      botones: [
+        { texto: 'Mercado Pago 250 Tarjetas ($101.150)', url: 'https://mpago.la' }
+      ]
+    },
+    {
+      categoria: 'tarjetas',
+      badge: 'Mayor ahorro • 8 × 5 cm',
+      cantidad: '×500',
+      titulo: 'Pack 500 Tarjetas Personales con QR',
+      subtitulo: 'Diseño con tu logo • Papel ilustración 300g • QR editable con PIN',
+      precio: '$150.000',
+      unitario: 'Transf. / Efectivo ($300 c/u)',
+      ganancia: '',
+      recupero: 'Máximo rendimiento con estadísticas de escaneo incluidas.',
+      botones: [
+        { texto: 'Mercado Pago 500 Tarjetas ($178.500)', url: 'https://mpago.la' }
+      ]
     }
   ];
  const packsFiltrados = filtroPack === 'todos' ? packs : packs.filter((p) => p.categoria === filtroPack);
