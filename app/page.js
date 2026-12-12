@@ -448,7 +448,8 @@ return (
               { id: 'todos', label: 'Todos los packs' },
               { id: 'revender', label: 'Para Revender (Mayorista)' },
               { id: 'local', label: 'Para mi Local / Personalizados' },
-              { id: 'mesas', label: 'Menú Mesas 6×9 cm' }
+              { id: 'mesas', label: 'Menú Mesas 6×9 cm' },
+              { id: 'tarjetas', label: 'Tarjetas Personales QR' }
             ].map((tab) => (
               <button key={tab.id} onClick={() => setFiltroPack(tab.id)} style={{ backgroundColor: filtroPack === tab.id ? '#38bdf8' : '#111827', color: filtroPack === tab.id ? '#090d16' : '#ffffff', border: '1px solid #334155', padding: '10px 18px', borderRadius: '24px', fontWeight: '800', cursor: 'pointer', fontSize: '14px' }}>
                 {tab.label}
