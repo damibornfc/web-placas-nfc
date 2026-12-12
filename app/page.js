@@ -24,12 +24,12 @@ const packs = [
       cantidad: '×1',
       titulo: '1 Calco NFC + QR (10 × 10 cm)',
       subtitulo: 'Adhesivo de alta resistencia • Editable con PIN',
-      precio: '$10.000',
+      precio: '$15.000',
       unitario: 'Transferencia / Efectivo',
       ganancia: '',
       recupero: 'Pégalo en tu vidriera, caja o mostrador en segundos.',
       botones: [
-        { texto: 'Comprar en Mercado Pago ($10.000)', url: 'https://mpago.la' }
+        { texto: 'Comprar en Mercado Pago ($16.500)', url: 'https://mpago.la' }
       ]
     },
     {
@@ -38,12 +38,12 @@ const packs = [
       cantidad: '×1',
       titulo: '1 Placa Expositora (10 × 15 cm)',
       subtitulo: 'Con pie de apoyo para mostrador • Editable con PIN',
-      precio: '$25.000',
+      precio: '$30.000',
       unitario: 'Transferencia / Efectivo',
       ganancia: '',
       recupero: 'Presencia premium para cajas, recepciones y escritorios.',
       botones: [
-        { texto: 'Comprar en Mercado Pago ($29.927)', url: 'https://mpago.la' }
+        { texto: 'Comprar en Mercado Pago ($35.927)', url: 'https://mpago.la' }
       ]
     },
     {
@@ -51,14 +51,14 @@ const packs = [
       badge: 'Con tu marca',
       cantidad: '×1',
       titulo: 'Personalizado con tu Logo (1 u.)',
-      subtitulo: 'Calco 10×10 ($15.000) o Placa 10×15 ($35.000)',
-      precio: 'Desde $15.000',
+      subtitulo: 'Calco 10×10 ($20.000) o Placa 10×15 ($40.000)',
+      precio: 'Desde $20.000',
       unitario: 'Transf. / Efectivo • Diseño con tu logo',
       ganancia: '',
       recupero: 'Hacemos el diseño con la identidad visual de tu local.',
       botones: [
-        { texto: 'Mercado Pago Calco Pers. ($17.956)', url: 'https://mpago.la_PERS' },
-        { texto: 'Mercado Pago Placa Pers. ($41.897)', url: 'https://mpago.la_PERS', secundario: true }
+        { texto: 'Mercado Pago Calco Pers. ($24.956)', url: 'https://mpago.la_PERS' },
+        { texto: 'Mercado Pago Placa Pers. ($48.897)', url: 'https://mpago.la_PERS', secundario: true }
       ]
     },
     {
@@ -66,14 +66,14 @@ const packs = [
       badge: 'Combo Local × 3',
       cantidad: '×3',
       titulo: 'Pack × 3 Unidades (Mismo formato)',
-      subtitulo: '3 Calcos ($25.000) o 3 Placas ($65.000)',
-      precio: 'Desde $25.000',
-      unitario: 'Transf./Efvo ($8.333 c/calco • $21.666 c/placa)',
+      subtitulo: '3 Calcos ($35.000) o 3 Placas ($75.000)',
+      precio: 'Desde $35.000',
+      unitario: 'Transf./Efvo ($11.666 c/calco • $25.000 c/placa)',
       ganancia: '',
       recupero: 'Ideal para cubrir caja, vidriera y salón de atención.',
       botones: [
-        { texto: 'Mercado Pago 3 Calcos ($29.996)', url: 'https://mpago.la' },
-        { texto: 'Mercado Pago 3 Placas ($77.809)', url: 'https://mpago.la', secundario: true }
+        { texto: 'Mercado Pago 3 Calcos ($39.996)', url: 'https://mpago.la' },
+        { texto: 'Mercado Pago 3 Placas ($88.809)', url: 'https://mpago.la', secundario: true }
       ]
     },
     {
@@ -81,14 +81,14 @@ const packs = [
       badge: 'Pack Marca Propia × 5',
       cantidad: '×5',
       titulo: 'Pack × 5 Personalizados con Logo',
-      subtitulo: '5 Calcos ($65.000) o 5 Placas ($135.000)',
-      precio: 'Desde $65.000',
-      unitario: 'Transf./Efvo ($13.000 c/calco • $27.000 c/placa)',
+      subtitulo: '5 Calcos ($50.000) o 5 Placas ($115.000)',
+      precio: 'Desde $50.000',
+      unitario: 'Transf./Efvo ($10.000 c/calco • $23.000 c/placa)',
       ganancia: '',
       recupero: 'Diseño personalizado incluido con el logo de tu negocio.',
       botones: [
-        { texto: 'Mercado Pago 5 Calcos Pers. ($77.809)', url: 'https://mpago.la' },
-        { texto: 'Mercado Pago 5 Placas Pers. ($161.604)', url: 'https://mpago.la', secundario: true }
+        { texto: 'Mercado Pago 5 Calcos Pers. ($64.809)', url: 'https://mpago.la' },
+        { texto: 'Mercado Pago 5 Placas Pers. ($135.604)', url: 'https://mpago.la', secundario: true }
       ]
     },
     {
@@ -97,12 +97,12 @@ const packs = [
       cantidad: '×10',
       titulo: 'Pack Mayorista × 10 Calcos',
       subtitulo: '10 Calcos 10×10 cm con NFC + QR editable',
-      precio: '$50.000',
-      unitario: 'Transf. / Efectivo ($5.000 c/u)',
-      ganancia: 'Ganás $50.000 por venta + 20% a 30% mensual por membresías',
+      precio: '$70.000',
+      unitario: 'Transf. / Efectivo ($7.000 c/u)',
+      ganancia: 'Ganás $80.000 por venta + 20% a 30% mensual por membresías',
       recupero: 'Recuperás tu inversión con 5 ventas y sumás ingresos recurrentes.',
       botones: [
-        { texto: 'Mercado Pago 10 Calcos ($59.853)', url: 'https://mpago.la' }
+        { texto: 'Mercado Pago 10 Calcos ($86.853)', url: 'https://mpago.la' }
       ]
     },
     {
@@ -111,12 +111,12 @@ const packs = [
       cantidad: '×10',
       titulo: 'Pack Mayorista × 10 Placas',
       subtitulo: '10 Placas Expositoras 10×15 cm con NFC + QR',
-      precio: '$110.000',
-      unitario: 'Transf. / Efectivo ($11.000 c/u)',
-      ganancia: 'Ganás $140.000 por venta + 20% a 30% mensual por membresías',
+      precio: '$150.000',
+      unitario: 'Transf. / Efectivo ($15.000 c/u)',
+      ganancia: 'Ganás $150.000 por venta + 20% a 30% mensual por membresías',
       recupero: 'Recuperás tu inversión con 5 ventas y ganás comisiones todos los meses.',
       botones: [
-        { texto: 'Mercado Pago 10 Placas ($131.677)', url: 'https://mpago.la' }
+        { texto: 'Mercado Pago 10 Placas ($185.677)', url: 'https://mpago.la' }
       ]
     },
     {
@@ -124,14 +124,14 @@ const packs = [
       badge: 'Mayor margen',
       cantidad: '×30',
       titulo: 'Pack Mayorista × 30 Unidades',
-      subtitulo: '30 Calcos ($120.000) o 30 Placas ($285.000)',
-      precio: 'Desde $120.000',
-      unitario: 'Transf./Efvo ($4.000 c/calco • $9.500 c/placa)',
-      ganancia: 'Hasta $465.000 por venta + hasta $54.000/mes en membresías activas',
+      subtitulo: '30 Calcos ($150.000) o 30 Placas ($345.000)',
+      precio: 'Desde $150.000',
+      unitario: 'Transf./Efvo ($5.000 c/calco • $11.500 c/placa)',
+      ganancia: 'Hasta $555.000 por venta + 20% a 30% mensual por membresías',
       recupero: 'Armá tu cartera de comercios con ingresos fijos recurrentes.',
       botones: [
-        { texto: 'Mercado Pago 30 Calcos ($143.648)', url: 'https://mpago.la' },
-        { texto: 'Mercado Pago 30 Placas ($341.164)', url: 'https://mpago.la', secundario: true }
+        { texto: 'Mercado Pago 30 Calcos ($183.648)', url: 'https://mpago.la' },
+        { texto: 'Mercado Pago 30 Placas ($381.164)', url: 'https://mpago.la', secundario: true }
       ]
     },
     {
@@ -139,14 +139,14 @@ const packs = [
       badge: 'Distribuidor • Menor costo',
       cantidad: '×100',
       titulo: 'Pack Distribuidor × 100 Unidades',
-      subtitulo: '100 Calcos ($350.000) o 100 Placas ($850.000)',
-      precio: 'Desde $350.000',
-      unitario: 'Transf./Efvo ($3.500 c/calco • $8.500 c/placa)',
-      ganancia: 'Hasta $1.650.000 por venta + hasta $180.000/mes en membresías activas',
+      subtitulo: '100 Calcos ($400.000) o 100 Placas ($950.000)',
+      precio: 'Desde $400.000',
+      unitario: 'Transf./Efvo ($4.000 c/calco • $9.500 c/placa)',
+      ganancia: 'Hasta $2.050.000 por venta + 20% a 30% mensual por membresías',
       recupero: 'Máximo margen mayorista y renta mensual por tu red de locales.',
       botones: [
-        { texto: 'Mercado Pago 100 Calcos ($418.973)', url: 'https://mpago.la' },
-        { texto: 'Mercado Pago 100 Placas ($1.017.507)', url: 'https://mpago.la', secundario: true }
+        { texto: 'Mercado Pago 100 Calcos ($481.973)', url: 'https://mpago.la' },
+        { texto: 'Mercado Pago 100 Placas ($1.140.507)', url: 'https://mpago.la', secundario: true }
       ]
     },
     {
@@ -154,7 +154,7 @@ const packs = [
       badge: 'Gastronomía • 6 × 9 cm',
       cantidad: '×10',
       titulo: 'Pack 10 Mesas • Mini Acrílico Menú',
-      subtitulo: 'Portarretratos acrílico 6×9 cm con logo + NFC + QR',
+      subtitulo: 'Portarretratos acrílico 6×9 cm + NFC + QR',
       precio: '$130.000',
       unitario: 'Transf. / Efectivo ($13.000 c/mesa)',
       ganancia: '',
@@ -168,7 +168,7 @@ const packs = [
       badge: 'Gastronomía • 6 × 9 cm',
       cantidad: '×25',
       titulo: 'Pack 25 Mesas • Mini Acrílico Menú',
-      subtitulo: 'Portarretratos acrílico 6×9 cm con logo + NFC + QR',
+      subtitulo: 'Portarretratos acrílico 6×9 cm + NFC + QR',
       precio: '$290.000',
       unitario: 'Transf. / Efectivo ($11.600 c/mesa)',
       ganancia: '',
