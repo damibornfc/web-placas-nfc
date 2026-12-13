@@ -22,7 +22,7 @@ export default function Home() {
     }
   };
 
-  const handleActivarPlanIa = async (e) => {
+const handleActivarPlanIa = async (e) => {
     e.preventDefault();
     const codLimpio = codigoIa.trim();
     const telLimpio = whatsappIa.trim();
@@ -31,19 +31,44 @@ export default function Home() {
       return;
     }
     setGuardandoIa(true);
-    await supabase
+
+    // 1. Verificamos que la placa exista en Supabase
+    const { data: placaExistente, error: errorBusqueda } = await supabase
+      .from('placas')
+      .select('codigo')
+      .eq('codigo', codLimpio)
+      .single();
+
+    if (errorBusqueda || !placaExistente) {
+      setGuardandoIa(false);
+      alert('No encontramos una placa con el código "' + codLimpio + '". Verificá los 4 dígitos de tu placa.');
+      return;
+    }
+
+    // 2. Guardamos el WhatsApp y dejamos pre-activado el Plan IA
+    const { error: errorUpdate } = await supabase
       .from('placas')
       .update({
-        whatsapp_contacto: telLimpio,
-        plan_activo: 'ia'
+        whatsapp_reportes: telLimpio,
+        plan: 'ia',
+        ia_activa: true
       })
       .eq('codigo', codLimpio);
 
     setGuardandoIa(false);
-    const linkMp = cicloPlan === 'mensual' ? 'https://mpago.la' : 'https://mpago.la';
+
+    if (errorUpdate) {
+      alert('Hubo un error al guardar tus datos. Intentá de nuevo.');
+      return;
+    }
+
+    // 3. Redirigimos al link de suscripción de Mercado Pago (reemplazá estas URLs por tus links reales de suscripción)
+    const linkMpMensual = 'https://mercadopago.com.ar';
+    const linkMpAnual = 'https://mercadopago.com.ar';
+    const linkMp = cicloPlan === 'mensual' ? linkMpMensual : linkMpAnual;
+    
     window.open(linkMp, '_blank', 'noopener,noreferrer');
   };
-
 const packs = [
     {
       categoria: 'local',
@@ -319,13 +344,13 @@ const modelosPlaca = [
       pregunta: '¿Hacen envíos a todo el país?',
       respuesta: 'Sí, despachamos a toda la Argentina por correo y transporte con seguimiento online.'
     },
-    {
-      pregunta: '¿Qué incluye la membresía opcional TapPlus Pro y Full Care?',
-      respuesta: 'El plan Pro suma pantalla multi-enlace (Mini Bio con botones a Google, Instagram, WhatsApp, Menú y Wi-Fi), contador de toques/escaneos y filtro inteligente de reseñas. El plan Full Care agrega cobertura ante roturas o extravío con reposición física y envío gratis.'
+   {
+      pregunta: '¿Qué incluyen las membresías opcionales TapPlus Pro, Full Care e IA?',
+      respuesta: 'El plan Pro suma pantalla multi-enlace (Mini Bio con botones a Google, Instagram, WhatsApp, Menú y Wi-Fi), contador de toques/escaneos y filtro inteligente de reseñas. El plan Full Care agrega cobertura ante roturas o extravío con reposición física y envío gratis. Por último, TapPlus IA incluye todo lo anterior más respuestas automáticas 24/7 en Google Reseñas con inteligencia artificial y un reporte mensual automático de métricas por WhatsApp.'
     },
     {
       pregunta: '¿Qué beneficios tengo si compro packs mayoristas para revender?',
-      respuesta: 'Además de ganar más del 100% revendiendo las placas y calcos, accedés al Programa de Socios TapPlus: cobrás un 20% de comisión mensual por cada comercio tuyo que active TapPlus Pro ($2.500/mes) y un 30% mensual por cada comercio en Full Care ($6.000/mes), o un 25% directo si contratan el plan anual.'
+      respuesta: 'Además de ganar más del 100% revendiendo las placas y calcos, accedés al Programa de Socios TapPlus: cobrás una comisión mensual recurrente por cada comercio tuyo que active una membresía: 15% en TapPlus Pro ($2.500/mes), 20% en Full Care ($6.000/mes) y 30% en TapPlus IA ($12.000/mes), o un 25% directo si contratan cualquier plan anual.'
     }
   ];
 
