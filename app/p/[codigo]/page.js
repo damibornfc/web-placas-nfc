@@ -254,9 +254,10 @@ const [mostrarFiltroResena, setMostrarFiltroResena] = useState(false);
             </a>
           )}
           {placa.link_whatsapp && (
-            <a href={formatearUrl(placa.link_whatsapp)} style={{ display: 'block', padding: '14px', backgroundColor: '#25d366', color: '#090d16', fontWeight: '800', borderRadius: '12px', textDecoration: 'none' }}>
+            <a href={placa.link_whatsapp.includes('http') || placa.link_whatsapp.includes('wa.me') ? formatearUrl(placa.link_whatsapp) : 'https://wa.me/' + placa.link_whatsapp.replace(/\D/g, '')} style={{ display: 'block', padding: '14px', backgroundColor: '#25d366', color: '#090d16', fontWeight: '800', borderRadius: '12px', textDecoration: 'none' }}>
               💬 Escribinos por WhatsApp
             </a>
+          
           )}
           {placa.link_menu && (
             <a href={formatearUrl(placa.link_menu)} style={{ display: 'block', padding: '14px', backgroundColor: '#1e293b', color: '#ffffff', border: '1px solid #38bdf8', fontWeight: '800', borderRadius: '12px', textDecoration: 'none' }}>
@@ -317,7 +318,7 @@ const [mostrarFiltroResena, setMostrarFiltroResena] = useState(false);
           ) : (
             <div style={{ marginTop: '8px' }}>
               <div style={{ fontSize: '12px', color: '#f87171', marginBottom: '6px' }}>Período de prueba Pro finalizado (Modo Free activo)</div>
-              <a href="https://wa.me" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', backgroundColor: '#38bdf8', color: '#090d16', padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: '800', textDecoration: 'none' }}>
+              <a href="https://wa.me/5492954535676" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', backgroundColor: '#38bdf8', color: '#090d16', padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: '800', textDecoration: 'none' }}>
                 Renovar TapPlus Pro ($2.500/mes)
               </a>
             </div>
