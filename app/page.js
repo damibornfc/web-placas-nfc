@@ -254,7 +254,7 @@ const packs = [
       ganancia: '',
       recupero: 'Cambiá el destino del QR (WhatsApp, IG, Reseñas) sin reimprimir.',
       botones: [
-       { texto: 'Comprar en Mercado Pago ($48.000)', url: 'https://mpago.la/1oqB8Vu' }
+       { texto: 'Comprar en Mercado Pago ($47.600)', url: 'https://mpago.la/1oqB8Vu' }
       ]
     },
     {
