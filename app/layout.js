@@ -47,21 +47,23 @@ export default function RootLayout({ children }) {
       addressCountry: 'AR',
     },
     sameAs: ['https://instagram.com'],
-   makesOffer: [
+ makesOffer: [
       {
         '@type': 'Offer',
         priceCurrency: 'ARS',
         price: '10000',
-        availability: 'https://schema.org',
+        availability: 'https://schema.org/InStock',
         itemOffered: {
           '@type': 'Product',
           name: 'Calco NFC + QR Personalizado 10x10 cm para Reseñas de Google',
+          image: 'https://tapplus.com.ar/logo.png',
+          description: 'Calco adhesivo con chip NFC y código QR dinámico para sumar reseñas en Google.',
           brand: { '@type': 'Brand', name: 'TapPlus' },
           offers: {
             '@type': 'Offer',
             priceCurrency: 'ARS',
             price: '10000',
-            availability: 'https://schema.org'
+            availability: 'https://schema.org/InStock'
           }
         }
       },
@@ -73,12 +75,14 @@ export default function RootLayout({ children }) {
         itemOffered: {
           '@type': 'Product',
           name: 'Placa Expositora Mostrador NFC + QR 10x15 cm para Reseñas de Google',
+          image: 'https://tapplus.com.ar/logo.png',
+          description: 'Placa acrílica de mostrador con chip NFC y QR dinámico editable para comercios.',
           brand: { '@type': 'Brand', name: 'TapPlus' },
           offers: {
             '@type': 'Offer',
             priceCurrency: 'ARS',
             price: '25000',
-            availability: 'https://schema.org'
+            availability: 'https://schema.org/InStock'
           }
         }
       },
@@ -86,20 +90,26 @@ export default function RootLayout({ children }) {
         '@type': 'Offer',
         priceCurrency: 'ARS',
         price: '13000',
-        availability: 'https://schema.org',
+        availability: 'https://schema.org/InStock',
         itemOffered: {
           '@type': 'Product',
           name: 'Mini Acrílico Menú Mesas NFC + QR 6x9 cm',
+          image: 'https://tapplus.com.ar/logo.png',
+          description: 'Identificador de mesa con chip NFC y QR dinámico para menú digital o Wi-Fi.',
           brand: { '@type': 'Brand', name: 'TapPlus' },
           offers: {
             '@type': 'Offer',
             priceCurrency: 'ARS',
             price: '13000',
-            availability: 'https://schema.org'
+            availability: 'https://schema.org/InStock'
           }
         }
       }
     ],
+          
+        
+      
+    
   };
 
   return (
