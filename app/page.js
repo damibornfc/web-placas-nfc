@@ -423,7 +423,55 @@ return (
             </a>
           </div>
         </div>
+{/* SECCIÓN CÓMO FUNCIONA EN 3 PASOS */}
+        <section style={{ marginBottom: '64px' }}>
+          <h2 style={{ fontSize: '28px', fontWeight: '900', textAlign: 'center', marginBottom: '10px', color: '#ffffff' }}>
+            ¿Cómo funciona en 3 simples pasos?
+          </h2>
+          <p style={{ textAlign: 'center', color: '#94a3b8', fontSize: '15px', marginBottom: '28px' }}>
+            Sin aplicaciones ni configuraciones complicadas para tus clientes
+          </p>
 
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '18px' }}>
+            {[
+              {
+                paso: 'PASO 1',
+                titulo: 'Elegís tu formato y diseño',
+                desc: 'Seleccionás calcos, placas de mostrador, mini acrílicos o tarjetas, estándar o con el logo de tu negocio.'
+              },
+              {
+                paso: 'PASO 2',
+                titulo: 'Lo vinculamos a tus enlaces',
+                desc: 'Configuramos tu link de Reseñas en Google, Instagram, WhatsApp, Mercado Pago o Menú Digital (editable con PIN).'
+              },
+              {
+                paso: 'PASO 3',
+                titulo: 'Apoyan el celu y listo',
+                desc: 'Tus clientes acercan su teléfono con NFC o escanean el QR y entran directo en 1 segundo, sin bajar ninguna app.'
+              }
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                style={{
+                  backgroundColor: '#111827',
+                  border: '1px solid #1e293b',
+                  borderRadius: '14px',
+                  padding: '22px'
+                }}
+              >
+                <div style={{ color: '#38bdf8', fontSize: '12px', fontWeight: '800', marginBottom: '8px', letterSpacing: '1px' }}>
+                  {item.paso}
+                </div>
+                <h3 style={{ fontSize: '18px', fontWeight: '800', color: '#ffffff', marginBottom: '8px' }}>
+                  {item.titulo}
+                </h3>
+                <p style={{ color: '#94a3b8', fontSize: '14px', lineHeight: '1.5' }}>
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
         <section style={{ marginBottom: '64px' }}>
           <h2 style={{ fontSize: '28px', fontWeight: '900', textAlign: 'center', marginBottom: '24px', color: '#ffffff' }}>
             Nuestros Formatos y Diseños
