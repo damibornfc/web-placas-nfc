@@ -81,7 +81,7 @@ const packs = [
       ganancia: '',
       recupero: 'Pégalo en tu vidriera, caja o mostrador en segundos.',
       botones: [
-        { texto: 'Comprar en Mercado Pago ($16.500)', url: 'https://mpago.la' }
+        { texto: 'Comprar en Mercado Pago ($16.500)', url: 'https://mpago.la/2u7HDYn' }
       ]
     },
     {
@@ -95,7 +95,7 @@ const packs = [
       ganancia: '',
       recupero: 'Presencia premium para cajas, recepciones y escritorios.',
       botones: [
-        { texto: 'Comprar en Mercado Pago ($35.927)', url: 'https://mpago.la' }
+       { texto: 'Comprar en Mercado Pago ($35.927)', url: 'https://mpago.la/1J8rVC5' }
       ]
     },
     {
@@ -109,8 +109,8 @@ const packs = [
       ganancia: '',
       recupero: 'Hacemos el diseño con la identidad visual de tu local.',
       botones: [
-        { texto: 'Mercado Pago Calco Pers. ($24.956)', url: 'https://mpago.la_PERS' },
-        { texto: 'Mercado Pago Placa Pers. ($48.897)', url: 'https://mpago.la_PERS', secundario: true }
+      { texto: 'Calco Personalizado ($24.956)', url: 'https://mpago.la/1g4EWgC' }, 
+       { texto: 'Mercado Pago Placa Pers. ($48.897)', url: 'https://mpago.la/1H6pZxm', secundario: true }
       ]
     },
     {
@@ -124,8 +124,8 @@ const packs = [
       ganancia: '',
       recupero: 'Ideal para cubrir caja, vidriera y salón de atención.',
       botones: [
-        { texto: 'Mercado Pago 3 Calcos ($39.996)', url: 'https://mpago.la' },
-        { texto: 'Mercado Pago 3 Placas ($88.809)', url: 'https://mpago.la', secundario: true }
+      { texto: 'Mercado Pago 3 Calcos ($39.996)', url: 'https://mpago.la/2pSo1FM' },
+       { texto: 'Mercado Pago 3 Placas ($88.809)', url: 'https://mpago.la/1kJNsTX', secundario: true }
       ]
     },
     {
@@ -133,14 +133,14 @@ const packs = [
       badge: 'Pack Marca Propia × 5',
       cantidad: '×5',
       titulo: 'Pack × 5 Personalizados con Logo',
-      subtitulo: '5 Calcos ($50.000) o 5 Placas ($115.000)',
-      precio: 'Desde $50.000',
-      unitario: 'Transf./Efvo ($10.000 c/calco • $23.000 c/placa)',
+      subtitulo: '5 Calcos ($70.000) o 5 Placas ($135.000)',
+      precio: 'Desde $70.000',
+      unitario: 'Transf./Efvo ($14.000 c/calco • $27.000 c/placa)',
       ganancia: '',
       recupero: 'Diseño personalizado incluido con el logo de tu negocio.',
       botones: [
-        { texto: 'Mercado Pago 5 Calcos Pers. ($64.809)', url: 'https://mpago.la' },
-        { texto: 'Mercado Pago 5 Placas Pers. ($135.604)', url: 'https://mpago.la', secundario: true }
+     { texto: 'Mercado Pago 5 Calcos Pers. ($81.878)', url: 'https://mpago.la/2USpxrc' },  
+       { texto: 'Mercado Pago 5 Placas Pers. ($157.907)', url: 'https://mpago.la/26735vG', secundario: true }
       ]
     },
     {
@@ -154,7 +154,7 @@ const packs = [
       ganancia: 'Ganás $80.000 por venta + 20% a 30% mensual por membresías',
       recupero: 'Recuperás tu inversión con 5 ventas y sumás ingresos recurrentes.',
       botones: [
-        { texto: 'Mercado Pago 10 Calcos ($86.853)', url: 'https://mpago.la' }
+        { texto: 'Mercado Pago 10 Calcos ($86.853)', url: 'https://mpago.la/1cT9zGe' }
       ]
     },
     {
@@ -168,7 +168,7 @@ const packs = [
       ganancia: 'Ganás $150.000 por venta + 20% a 30% mensual por membresías',
       recupero: 'Recuperás tu inversión con 5 ventas y ganás comisiones todos los meses.',
       botones: [
-        { texto: 'Mercado Pago 10 Placas ($185.677)', url: 'https://mpago.la' }
+      { texto: 'Mercado Pago 10 Placas ($185.677)', url: 'https://mpago.la/2rMyGdj' } 
       ]
     },
     {
@@ -182,8 +182,8 @@ const packs = [
       ganancia: 'Hasta $555.000 por venta + 20% a 30% mensual por membresías',
       recupero: 'Armá tu cartera de comercios con ingresos fijos recurrentes.',
       botones: [
-        { texto: 'Mercado Pago 30 Calcos ($183.648)', url: 'https://mpago.la' },
-        { texto: 'Mercado Pago 30 Placas ($381.164)', url: 'https://mpago.la', secundario: true }
+       { texto: 'Mercado Pago 30 Calcos ($183.648)', url: 'https://mpago.la/1KcR5BZ' },
+       { texto: 'Mercado Pago 30 Placas ($381.164)', url: 'https://mpago.la/1NTiZzK', secundario: true }
       ]
     },
     {
@@ -197,8 +197,8 @@ const packs = [
       ganancia: 'Hasta $2.050.000 por venta + 20% a 30% mensual por membresías',
       recupero: 'Máximo margen mayorista y renta mensual por tu red de locales.',
       botones: [
-        { texto: 'Mercado Pago 100 Calcos ($481.973)', url: 'https://mpago.la' },
-        { texto: 'Mercado Pago 100 Placas ($1.140.507)', url: 'https://mpago.la', secundario: true }
+       { texto: 'Mercado Pago 100 Calcos ($481.973)', url: 'https://mpago.la/24EkRzm' },
+       { texto: 'Mercado Pago 100 Placas ($1.140.507)', url: 'https://mpago.la/25Ezb2J', secundario: true }
       ]
     },
     {
@@ -212,7 +212,7 @@ const packs = [
       ganancia: '',
       recupero: 'Compacto para mesas de bares, cafés y restaurantes.',
       botones: [
-        { texto: 'Mercado Pago 10 Mini Acrílicos ($155.618)', url: 'https://mpago.la' }
+       { texto: 'Comprar en Mercado Pago ($152.941)', url: 'https://mpago.la/2fmyYcw' }
       ]
     },
     {
@@ -226,7 +226,7 @@ const packs = [
       ganancia: '',
       recupero: 'Actualizá precios de tu carta online sin reimprimir.',
       botones: [
-        { texto: 'Mercado Pago 25 Mini Acrílicos ($347.749)', url: 'https://mpago.la' }
+       { texto: 'Mercado Pago 25 Mini Acrílicos ($347.749)', url: 'https://mpago.la/2jZGKws' }
       ]
     },
     {
@@ -240,7 +240,7 @@ const packs = [
       ganancia: '',
       recupero: 'Equipá todo tu salón con diseño personalizado.',
       botones: [
-        { texto: 'Mercado Pago 50 Mini Acrílicos ($628.460)', url: 'https://mpago.la' }
+       { texto: 'Mercado Pago 50 Mini Acrílicos ($629.546)', url: 'https://mpago.la/248hx3v' }
       ]
     },
   {
@@ -254,7 +254,7 @@ const packs = [
       ganancia: '',
       recupero: 'Cambiá el destino del QR (WhatsApp, IG, Reseñas) sin reimprimir.',
       botones: [
-        { texto: 'Mercado Pago 100 Tarjetas ($47.600)', url: 'https://mpago.la' }
+       { texto: 'Comprar en Mercado Pago ($48.000)', url: 'https://mpago.la/1oqB8Vu' }
       ]
     },
     {
@@ -268,7 +268,7 @@ const packs = [
       ganancia: '',
       recupero: 'Ideal para comercios, profesionales y equipos de venta.',
       botones: [
-        { texto: 'Mercado Pago 250 Tarjetas ($101.150)', url: 'https://mpago.la' }
+       { texto: 'Comprar en Mercado Pago ($101.150)', url: 'https://mpago.la/2w6n1eZ' }
       ]
     },
     {
@@ -282,7 +282,7 @@ const packs = [
       ganancia: '',
       recupero: 'Máximo rendimiento con estadísticas de escaneo incluidas.',
       botones: [
-        { texto: 'Mercado Pago 500 Tarjetas ($178.500)', url: 'https://mpago.la' }
+       { texto: 'Comprar en Mercado Pago ($178.500)', url: 'https://mpago.la/21RfL8k' }
       ]
     }
   ];
