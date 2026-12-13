@@ -63,8 +63,8 @@ const handleActivarPlanIa = async (e) => {
     }
 
     // 3. Redirigimos al link de suscripción de Mercado Pago (reemplazá estas URLs por tus links reales de suscripción)
-    const linkMpMensual = 'https://mercadopago.com.ar';
-    const linkMpAnual = 'https://mercadopago.com.ar';
+    const linkMpMensual = 'https://mpago.la/2cT8hgx';
+    const linkMpAnual = 'https://mpago.la/24tQm5r';
     const linkMp = cicloPlan === 'mensual' ? linkMpMensual : linkMpAnual;
     
     window.open(linkMp, '_blank', 'noopener,noreferrer');
