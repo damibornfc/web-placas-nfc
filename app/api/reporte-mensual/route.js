@@ -8,7 +8,7 @@ const supabase = createClient(
 
 export async function GET(request) {
   const authHeader = request.headers.get('authorization');
-  if (process.env.CRON_SECRET && authHeader !== Bearer ${process.env.CRON_SECRET}) {
+  if (process.env.CRON_SECRET && authHeader !== 'Bearer ' + process.env.CRON_SECRET) {
     return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   }
 
@@ -28,25 +28,26 @@ export async function GET(request) {
     const telefono = placa.whatsapp_reportes.replace(/\D/g, '');
     const toques = placa.clics || 0;
 
-    const mensaje = 📊 *Reporte Mensual TapPlus IA* (Placa #${placa.codigo})\n\n +
-      ¡Hola! Este es el resumen de rendimiento de tu placa NFC + QR:\n\n +
-      ✅ *Toques y escaneos acumulados:* ${toques}\n +
-      🤖 *Asistente IA de Reseñas:* Activo 24/7\n\n +
-      ¿Querés actualizar algún enlace o sumar otra placa para tu local? Respondé este mensaje y te ayudamos.;
+    const mensaje =
+      '📊 Reporte Mensual TapPlus IA (Placa #' + placa.codigo + ')\n\n' +
+      '¡Hola! Este es el resumen de rendimiento de tu placa NFC + QR:\n\n' +
+      '✅ Toques y escaneos acumulados: ' + toques + '\n' +
+      '🤖 Asistente IA de Reseñas: Activo 24/7\n\n' +
+      '¿Querés actualizar algún enlace o sumar otra placa para tu local? Respondé este mensaje y te ayudamos.';
 
     if (process.env.ULTRAMSG_INSTANCE_ID && process.env.ULTRAMSG_TOKEN) {
-      const resp = await fetch(
-      https://ultramsg.com{process.env.ULTRAMSG_INSTANCE_ID}/messages/chat,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            token: process.env.ULTRAMSG_TOKEN,
-            to: telefono.startsWith('54') ? telefono : 549${telefono},
-            body: mensaje
-          })
-        }
-      );
+    const urlUltra = 'https://api.ultramsg.com/' + process.env.ULTRAMSG_INSTANCE_ID + '/messages/chat';
+      const numeroDestino = telefono.startsWith('54') ? telefono : '549' + telefono;
+
+      const resp = await fetch(urlUltra, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          token: process.env.ULTRAMSG_TOKEN,
+          to: numeroDestino,
+          body: mensaje
+        })
+      });
       const dataWa = await resp.json();
       resultados.push({ codigo: placa.codigo, enviado: true, detalle: dataWa });
     } else {
