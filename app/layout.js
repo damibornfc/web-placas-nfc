@@ -47,39 +47,58 @@ export default function RootLayout({ children }) {
       addressCountry: 'AR',
     },
     sameAs: ['https://instagram.com'],
-    makesOffer: [
+   makesOffer: [
       {
         '@type': 'Offer',
+        priceCurrency: 'ARS',
+        price: '10000',
+        availability: 'https://schema.org',
         itemOffered: {
           '@type': 'Product',
           name: 'Calco NFC + QR Personalizado 10x10 cm para Reseñas de Google',
           brand: { '@type': 'Brand', name: 'TapPlus' },
-        },
-        priceCurrency: 'ARS',
-        price: '10000',
-        availability: 'https://schema.org',
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'ARS',
+            price: '10000',
+            availability: 'https://schema.org'
+          }
+        }
       },
       {
         '@type': 'Offer',
+        priceCurrency: 'ARS',
+        price: '25000',
+        availability: 'https://schema.org',
         itemOffered: {
           '@type': 'Product',
           name: 'Placa Expositora Mostrador NFC + QR 10x15 cm para Reseñas de Google',
           brand: { '@type': 'Brand', name: 'TapPlus' },
-        },
-        priceCurrency: 'ARS',
-        price: '25000',
-        availability: 'https://schema.org',
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'ARS',
+            price: '25000',
+            availability: 'https://schema.org'
+          }
+        }
       },
       {
         '@type': 'Offer',
+        priceCurrency: 'ARS',
+        price: '13000',
+        availability: 'https://schema.org',
         itemOffered: {
           '@type': 'Product',
           name: 'Mini Acrílico Menú Mesas NFC + QR 6x9 cm',
           brand: { '@type': 'Brand', name: 'TapPlus' },
-        },
-        priceCurrency: 'ARS',
-        availability: 'https://schema.org',
-      },
+          offers: {
+            '@type': 'Offer',
+            priceCurrency: 'ARS',
+            price: '13000',
+            availability: 'https://schema.org'
+          }
+        }
+      }
     ],
   };
 
