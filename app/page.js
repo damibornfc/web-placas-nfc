@@ -723,6 +723,79 @@ return (
             </button>
           </form>
         </section>
+           {/* SECCIÓN TESTIMONIOS */}
+        <section style={{ maxWidth: '1100px', margin: '64px auto 32px', padding: '0 20px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '36px' }}>
+            <h2 style={{ fontSize: '28px', fontWeight: '800', color: '#f8fafc', marginBottom: '10px' }}>
+              Lo que dicen los comercios que ya usan TapPlus
+            </h2>
+            <p style={{ color: '#94a3b8', fontSize: '15px' }}>
+              Negocios reales potenciando sus reseñas y ventas todos los días
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
+            {[
+              {
+                nombre: 'Martín G.',
+                local: 'Barbería & Peluquería • Santa Rosa',
+                texto: 'Pusimos la placa en el mostrador y en la primera semana sumamos más de 15 reseñas en Google. Los clientes apoyan el celular y entran directo.'
+              },
+              {
+                nombre: 'Lucía R.',
+                local: 'Centro de Estética',
+                texto: 'Súper práctico poder cambiar el link cuando hacemos alguna promo en Instagram sin tener que volver a imprimir nada.'
+              },
+              {
+                nombre: 'Carlos M.',
+                local: 'Cafetería & Restó',
+                texto: 'Usamos los mini acrílicos en las mesas para el menú y el Wi-Fi. Quedan re prolijos y nos agilizó un montón la atención.'
+              },
+              {
+                nombre: 'Valeria S.',
+                local: 'Farmacia & Perfumería',
+                texto: 'Excelente calidad del acrílico y muy buena atención para configurar el link directo a las estrellas de Google.'
+              },
+              {
+                nombre: 'Diego P.',
+                local: 'Taller & Servicio Técnico',
+                texto: 'Con las tarjetas personales con QR y NFC los clientes nos agendan al toque y nos recomiendan mucho más.'
+              },
+              {
+                nombre: 'Sofía T.',
+                local: 'Indumentaria & Showroom',
+                texto: 'Lo tenemos al lado de la caja para que nos sigan en Instagram y paguen rápido. Muy conforme con el resultado.'
+              }
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                style={{
+                  backgroundColor: '#1e293b',
+                  border: '1px solid #334155',
+                  borderRadius: '14px',
+                  padding: '22px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: '14px'
+                }}
+              >
+                <div>
+                  <div style={{ color: '#facc15', fontSize: '16px', marginBottom: '10px', letterSpacing: '2px' }}>
+                    ★★★★★
+                  </div>
+                  <p style={{ color: '#e2e8f0', fontSize: '14px', lineHeight: '1.6', fontStyle: 'italic' }}>
+                    "{item.texto}"
+                  </p>
+                </div>
+                <div style={{ borderTop: '1px solid #334155', paddingTop: '12px' }}>
+                  <div style={{ color: '#f8fafc', fontWeight: '700', fontSize: '14px' }}>{item.nombre}</div>
+                  <div style={{ color: '#94a3b8', fontSize: '12px' }}>{item.local}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>     
       </main>
 
       <a href="https://wa.me/5492954535676" target="_blank" rel="noopener noreferrer" style={{ position: 'fixed', bottom: '20px', right: '20px', backgroundColor: '#25d366', color: '#090d16', padding: '12px 18px', borderRadius: '30px', fontWeight: '900', textDecoration: 'none', boxShadow: '0 6px 20px rgba(0,0,0,0.4)', zIndex: 60, fontSize: '14px' }}>
