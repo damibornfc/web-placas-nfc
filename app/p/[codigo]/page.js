@@ -414,5 +414,81 @@ function ContenidoPlaca() {
           {proVigente ? (
             <div style={{ fontSize: '12px', color: '#4ade80', fontWeight: '700' }}>✓ TapPlus Pro activo ({diasRestantes} días restantes)</div>
           ) : (
-            <div style={{ marginTop: '8px' }}>
-              <div style={{ fontSize: '12px', color: '#f87171', marginBottom: '6px' }}>Período de prueba Pro finalizado (Modo Free activo)</div>
+                        <div style={{ fontSize: '12px', color: '#f87171', marginBottom: '6px' }}>Período de prueba Pro finalizado (Modo Free activo)</div>
+              <a href="https://wa.me" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', backgroundColor: '#38bdf8', color: '#090d16', padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: '800', textDecoration: 'none' }}>
+                Renovar TapPlus Pro ($2.500/mes)
+              </a>
+            </div>
+          )}
+        </div>
+      )}
+
+      <form onSubmit={guardarCambios} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div style={{ fontWeight: '700', fontSize: '14px' }}>
+          ¿Qué querés que abra al acercar el celular?
+          <select value={tipoDestino} onChange={(e) => setTipoDestino(e.target.value)} style={{ width: '100%', padding: '12px', marginTop: '6px', borderRadius: '8px', border: '1px solid #ccc' }}>
+            <option value="url">Enlace directo (Google Reseñas, Instagram, WhatsApp, Web)</option>
+            <option value="mercadopago">Cobrar con Mercado Pago / Transferencia (Alias y CVU)</option>
+            <option value="multi">Multi-enlace Pro (Botones: Google + IG + WhatsApp + Menú)</option>
+            <option value="wifi">Red Wi-Fi del local</option>
+          </select>
+        </div>
+
+        {tipoDestino === 'url' && (
+          <div style={{ fontWeight: '700', fontSize: '14px' }}>
+            Pegá tu enlace de destino:
+            <input type="text" required placeholder="https://g.page..." value={urlDestino} onChange={(e) => setUrlDestino(e.target.value)} style={{ width: '100%', padding: '12px', marginTop: '6px', borderRadius: '8px', border: '1px solid #ccc' }} />
+          </div>
+        )}
+
+        {tipoDestino === 'mercadopago' && (
+          <div style={{ backgroundColor: '#f0f9ff', padding: '14px', borderRadius: '10px', border: '1px solid #bae6fd', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ fontSize: '12px', fontWeight: '800', color: '#0369a1' }}>Datos para recibir pagos por transferencia o Mercado Pago:</div>
+            <input type="text" placeholder="Nombre del comercio (Ej: Kiosco Central)" value={nombreComercio} onChange={(e) => setNombreComercio(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
+            <input type="text" placeholder="Nombre del titular de la cuenta" value={mpTitular} onChange={(e) => setMpTitular(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
+            <input type="text" placeholder="Alias (Ej: kiosco.central.mp)" value={mpAlias} onChange={(e) => setMpAlias(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
+            <input type="text" placeholder="CVU / CBU (22 números, opcional)" value={mpCvu} onChange={(e) => setMpCvu(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
+          </div>
+        )}
+
+        {tipoDestino === 'multi' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <input type="text" placeholder="Link Google Reseñas" value={linkGoogle} onChange={(e) => setLinkGoogle(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
+            <input type="text" placeholder="Link Instagram" value={linkInstagram} onChange={(e) => setLinkInstagram(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
+            <input type="text" placeholder="WhatsApp (Ej: 5492954...)" value={linkWhatsapp} onChange={(e) => setLinkWhatsapp(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
+            <input type="text" placeholder="Link Menú o Catálogo" value={linkMenu} onChange={(e) => setLinkMenu(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
+          </div>
+        )}
+
+        {tipoDestino === 'wifi' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <input type="text" required placeholder="Nombre de la red Wi-Fi" value={wifiSsid} onChange={(e) => setWifiSsid(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
+            <input type="text" required placeholder="Contraseña del Wi-Fi" value={wifiPassword} onChange={(e) => setWifiPassword(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
+          </div>
+        )}
+
+        {!placa.activada && (
+          <div style={{ fontWeight: '700', fontSize: '14px' }}>
+            Creá un PIN secreto de 4 números (para editarla después):
+            <input type="tel" inputMode="numeric" required maxLength={6} placeholder="Ej: 1234" value={nuevoPin} onChange={(e) => setNuevoPin(e.target.value)} style={{ width: '100%', padding: '12px', marginTop: '6px', borderRadius: '8px', border: '1px solid #ccc' }} />
+          </div>
+        )}
+
+        <button type="submit" style={{ padding: '15px', backgroundColor: '#009ee3', color: '#ffffff', fontWeight: '800', border: 'none', borderRadius: '10px', fontSize: '16px', cursor: 'pointer', marginTop: '6px' }}>
+          {placa.activada ? 'Guardar Cambios' : 'Activar Placa Ahora'}
+        </button>
+
+        {mensaje && <p style={{ color: '#ef4444', fontWeight: '600', textAlign: 'center', fontSize: '14px' }}>{mensaje}</p>}
+      </form>
+    </main>
+  );
+}
+
+export default function PaginaPlaca() {
+  return (
+    <Suspense fallback={<div style={{ textAlign: 'center', marginTop: '50px' }}>Cargando...</div>}>
+      <ContenidoPlaca />
+    </Suspense>
+  );
+}
+
