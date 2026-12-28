@@ -152,13 +152,13 @@ function ContenidoPlaca() {
       .eq('codigo', codigo);
 
     if (error) {
-      setMensaje('Error al guardar. Revisá los datos.');
+      setMensaje('Error al guardar: ' + error.message);
     } else {
       alert('¡Placa configurada con éxito!');
       window.location.href = '/p/' + codigo;
     }
   };
-  // FIN PARTE 1
+
   if (cargando) {
     return <div style={{ textAlign: 'center', marginTop: '50px', fontFamily: 'sans-serif' }}>Cargando...</div>;
   }
@@ -169,7 +169,7 @@ function ContenidoPlaca() {
 
   const hoy = new Date();
   const fechaVencimiento = placa.pro_hasta ? new Date(placa.pro_hasta) : null;
-  const proVigente = fechaVencimiento && fechaVencimiento > hoy;
+  const proVigente = fechaVigente = fechaVencimiento && fechaVencimiento > hoy;
   const diasRestantes = proVigente ? Math.ceil((fechaVencimiento - hoy) / (1000 * 60 * 60 * 24)) : 0;
 
   if (placa.activada && !modoEdicionForzado && placa.tipo_destino === 'mercadopago') {
@@ -240,7 +240,6 @@ function ContenidoPlaca() {
       </main>
     );
   }
-
   if (placa.activada && !modoEdicionForzado && placa.tipo_destino === 'wifi') {
     return (
       <main style={{ fontFamily: 'sans-serif', maxWidth: '420px', margin: '40px auto', padding: '24px', textAlign: 'center', border: '1px solid #ddd', borderRadius: '16px' }}>
@@ -261,110 +260,7 @@ function ContenidoPlaca() {
       </main>
     );
   }
-  // FIN PARTE 2
-  if (cargando) {
-    return <div style={{ textAlign: 'center', marginTop: '50px', fontFamily: 'sans-serif' }}>Cargando...</div>;
-  }
 
-  if (!placa) {
-    return <div style={{ textAlign: 'center', marginTop: '50px', fontFamily: 'sans-serif' }}>Placa no encontrada. Verificá el código.</div>;
-  }
-
-  const hoy = new Date();
-  const fechaVencimiento = placa.pro_hasta ? new Date(placa.pro_hasta) : null;
-  const proVigente = fechaVencimiento && fechaVencimiento > hoy;
-  const diasRestantes = proVigente ? Math.ceil((fechaVencimiento - hoy) / (1000 * 60 * 60 * 24)) : 0;
-
-  if (placa.activada && !modoEdicionForzado && placa.tipo_destino === 'mercadopago') {
-    return (
-      <main style={{ fontFamily: 'system-ui, sans-serif', maxWidth: '420px', margin: '30px auto', padding: '26px', textAlign: 'center', backgroundColor: '#0f172a', color: '#ffffff', borderRadius: '20px', border: '1px solid #009ee3' }}>
-        <div style={{ display: 'inline-block', backgroundColor: '#009ee3', color: '#ffffff', fontSize: '11px', fontWeight: '900', padding: '4px 12px', borderRadius: '20px', letterSpacing: '1px', marginBottom: '12px' }}>
-          PAGO CON TRANSFERENCIA / MERCADO PAGO
-        </div>
-
-        <h2 style={{ fontSize: '24px', fontWeight: '900', marginBottom: '4px', color: '#ffffff' }}>
-          {placa.nombre_comercio || 'Transferir al Comercio'}
-        </h2>
-
-        {placa.mp_titular && (
-          <p style={{ color: '#94a3b8', fontSize: '14px', marginBottom: '20px' }}>
-            Titular: <strong style={{ color: '#e2e8f0' }}>{placa.mp_titular}</strong>
-          </p>
-        )}
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '14px' }}>
-          {placa.mp_alias && (
-            <div style={{ backgroundColor: '#1e293b', padding: '16px', borderRadius: '14px', border: '1px solid #334155' }}>
-              <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: '800', textTransform: 'uppercase', marginBottom: '4px' }}>Alias</div>
-              <div style={{ fontSize: '18px', fontWeight: '800', letterSpacing: '0.5px', wordBreak: 'break-all', marginBottom: '12px' }}>
-                {placa.mp_alias}
-              </div>
-              <button
-                type="button"
-                onClick={() => copiarTexto(placa.mp_alias, 'alias')}
-                style={{ width: '100%', padding: '12px', backgroundColor: copiadoCampo === 'alias' ? '#22c55e' : '#009ee3', color: '#ffffff', fontWeight: '800', borderRadius: '10px', border: 'none', fontSize: '15px', cursor: 'pointer' }}
-              >
-                {copiadoCampo === 'alias' ? '✓ ¡Alias Copiado!' : '📋 Copiar Alias'}
-              </button>
-            </div>
-          )}
-
-          {placa.mp_cvu && (
-            <div style={{ backgroundColor: '#1e293b', padding: '16px', borderRadius: '14px', border: '1px solid #334155' }}>
-              <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: '800', textTransform: 'uppercase', marginBottom: '4px' }}>CVU / CBU</div>
-              <div style={{ fontSize: '15px', fontWeight: '700', letterSpacing: '1px', wordBreak: 'break-all', marginBottom: '12px' }}>
-                {placa.mp_cvu}
-              </div>
-              <button
-                type="button"
-                onClick={() => copiarTexto(placa.mp_cvu, 'cvu')}
-                style={{ width: '100%', padding: '12px', backgroundColor: copiadoCampo === 'cvu' ? '#22c55e' : '#334155', color: '#ffffff', fontWeight: '800', borderRadius: '10px', border: '1px solid #475569', fontSize: '14px', cursor: 'pointer' }}
-              >
-                {copiadoCampo === 'cvu' ? '✓ ¡CVU Copiado!' : '📋 Copiar CVU / CBU'}
-              </button>
-            </div>
-          )}
-
-          <a
-            href="mercadopago://"
-            style={{ display: 'block', marginTop: '6px', padding: '14px', backgroundColor: '#ffffff', color: '#0f172a', fontWeight: '900', borderRadius: '12px', textDecoration: 'none', fontSize: '15px' }}
-          >
-            Abrir app Mercado Pago ↗
-          </a>
-        </div>
-
-        <p style={{ fontSize: '12px', color: '#64748b', marginTop: '18px' }}>
-          1. Copiá el Alias o CVU &nbsp;•&nbsp; 2. Abrí tu billetera o banco &nbsp;•&nbsp; 3. Pegá y transferí
-        </p>
-
-        <div style={{ marginTop: '24px' }}>
-          <a href={'/p/' + codigo + '?editar=1'} style={{ fontSize: '12px', color: '#64748b', textDecoration: 'none' }}>Soy el dueño (Editar)</a>
-        </div>
-      </main>
-    );
-  }
-
-  if (placa.activada && !modoEdicionForzado && placa.tipo_destino === 'wifi') {
-    return (
-      <main style={{ fontFamily: 'sans-serif', maxWidth: '420px', margin: '40px auto', padding: '24px', textAlign: 'center', border: '1px solid #ddd', borderRadius: '16px' }}>
-        <h2>Conectate a nuestro Wi-Fi</h2>
-        <p style={{ fontSize: '1.1rem' }}><strong>Red:</strong> {placa.wifi_ssid}</p>
-        <p style={{ fontSize: '1.2rem', backgroundColor: '#f1f5f9', padding: '12px', borderRadius: '8px' }}>
-          <strong>Contraseña:</strong> {placa.wifi_password}
-        </p>
-        <button
-          onClick={() => navigator.clipboard.writeText(placa.wifi_password)}
-          style={{ marginTop: '12px', padding: '12px 24px', backgroundColor: '#111', color: '#fff', border: 'none', borderRadius: '8px', cursor: 'pointer' }}
-        >
-          Copiar contraseña
-        </button>
-        <div style={{ marginTop: '30px' }}>
-          <a href={'/p/' + codigo + '?editar=1'} style={{ fontSize: '0.85rem', color: '#888' }}>Soy el dueño (Editar)</a>
-        </div>
-      </main>
-    );
-  }
-  // FIN PARTE 2
   const formatearUrl = (u) => {
     if (!u) return '';
     const limpio = u.trim();
@@ -434,9 +330,8 @@ function ContenidoPlaca() {
                     onClick={() => {
                       const telLimpio = (placa.link_whatsapp || '').replace(/\D/g, '');
                       if (telLimpio) {
-  const msg = encodeURIComponent('Hola, califiqué con ' + estrellasElegidas + ' estrellas y quería comentarles: ' + comentarioPrivado);
-  window.location.href = 'https://wa.me' + telLimpio + '?text=' + msg;
-
+                        const msg = encodeURIComponent('Hola, califiqué con ' + estrellasElegidas + ' estrellas y quería comentarles: ' + comentarioPrivado);
+                        window.location.href = 'https://wa.me' + telLimpio + '?text=' + msg;
                       } else {
                         alert('¡Muchas gracias por tu comentario! Lo tendremos en cuenta para mejorar.');
                         setMostrarFiltroResena(false);
@@ -451,13 +346,14 @@ function ContenidoPlaca() {
               )}
             </div>
           )}
+
           {placa.link_instagram && (
             <a href={formatearUrl(placa.link_instagram)} style={{ display: 'block', padding: '14px', background: 'linear-gradient(45deg, #f09433, #dc2743, #bc1888)', color: '#ffffff', fontWeight: '800', borderRadius: '12px', textDecoration: 'none' }}>
               📸 Seguinos en Instagram
             </a>
           )}
           {placa.link_whatsapp && (
-            <a href={placa.link_whatsapp.includes('http') || placa.link_whatsapp.includes('wa.me') ? formatearUrl(placa.link_whatsapp) : 'https://wa.me/' + placa.link_whatsapp.replace(/\D/g, '')} style={{ display: 'block', padding: '14px', backgroundColor: '#25d366', color: '#090d16', fontWeight: '800', borderRadius: '12px', textDecoration: 'none' }}>
+            <a href={placa.link_whatsapp.includes('http') || placa.link_whatsapp.includes('wa.me') ? formatearUrl(placa.link_whatsapp) : 'https://wa.me' + placa.link_whatsapp.replace(/\D/g, '')} style={{ display: 'block', padding: '14px', backgroundColor: '#25d366', color: '#090d16', fontWeight: '800', borderRadius: '12px', textDecoration: 'none' }}>
               💬 Escribinos por WhatsApp
             </a>
           )}
@@ -473,7 +369,7 @@ function ContenidoPlaca() {
       </main>
     );
   }
-  // FIN PARTE 3A
+
   if (placa.activada && !autenticado) {
     return (
       <main style={{ fontFamily: 'system-ui, sans-serif', maxWidth: '400px', margin: '60px auto', padding: '28px', border: '1px solid #e2e8f0', borderRadius: '16px', textAlign: 'center' }}>
@@ -520,98 +416,3 @@ function ContenidoPlaca() {
           ) : (
             <div style={{ marginTop: '8px' }}>
               <div style={{ fontSize: '12px', color: '#f87171', marginBottom: '6px' }}>Período de prueba Pro finalizado (Modo Free activo)</div>
-              <a href="https://wa.me/5492954535776" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', backgroundColor: '#38bdf8', color: '#090d16', padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: '800', textDecoration: 'none' }}>
-                Renovar TapPlus Pro ($2.500/mes)
-              </a>
-            </div>
-          )}
-        </div>
-      )}
-
-      <form onSubmit={guardarCambios} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-        <label style={{ fontWeight: '700', fontSize: '14px' }}>
-          ¿Qué querés que abra al acercar el celular?
-          <select value={tipoDestino} onChange={(e) => setTipoDestino(e.target.value)} style={{ width: '100%', padding: '12px', marginTop: '6px', borderRadius: '8px', border: '1px solid #ccc' }}>
-            <option value="url">Enlace directo (Google Reseñas, Instagram, WhatsApp, Web)</option>
-            <option value="mercadopago">Cobrar con Mercado Pago / Transferencia (Alias y CVU)</option>
-            <option value="multi">Multi-enlace Pro (Botones: Google + IG + WhatsApp + Menú)</option>
-            <option value="wifi">Red Wi-Fi del local</option>
-          </select>
-        </label>
-
-        {tipoDestino === 'url' && (
-          <label style={{ fontWeight: '700', fontSize: '14px' }}>
-            Pegá tu enlace de destino:
-            <input type="text" required placeholder="https://g.page" value={urlDestino} onChange={(e) => setUrlDestino(e.target.value)} style={{ width: '100%', padding: '12px', marginTop: '6px', borderRadius: '8px', border: '1px solid #ccc' }} />
-          </label>
-        )}
-
-        {tipoDestino === 'mercadopago' && (
-          <div style={{ backgroundColor: '#f0f9ff', padding: '14px', borderRadius: '10px', border: '1px solid #bae6fd', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div style={{ fontSize: '12px', fontWeight: '800', color: '#0369a1' }}>Datos para recibir pagos por transferencia o Mercado Pago:</div>
-            <input type="text" placeholder="Nombre del comercio (Ej: Kiosco Central)" value={nombreComercio} onChange={(e) => setNombreComercio(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
-            <input type="text" placeholder="Nombre del titular de la cuenta" value={mpTitular} onChange={(e) => setMpTitular(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
-            <input type="text" placeholder="Alias (Ej: kiosco.central.mp)" value={mpAlias} onChange={(e) => setMpAlias(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
-            <input type="text" inputMode="numeric" placeholder="CVU o CBU de 22 dígitos (opcional)" value={mpCvu} onChange={(e) => setMpCvu(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
-          </div>
-        )}
-
-        {tipoDestino === 'multi' && (
-          <div style={{ backgroundColor: '#f8fafc', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div style={{ fontSize: '12px', fontWeight: '800', color: '#0284c7' }}>Completá los botones que quieras mostrar (los vacíos se ocultan):</div>
-            <input type="text" placeholder="Link Reseñas de Google (opcional)" value={linkGoogle} onChange={(e) => setLinkGoogle(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
-            <input type="text" placeholder="Link de Instagram (opcional)" value={linkInstagram} onChange={(e) => setLinkInstagram(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
-            <input type="text" placeholder="WhatsApp ej: 5492954... (obligatorio p/ recibir reseñas de 1-3★)" value={linkWhatsapp} onChange={(e) => setLinkWhatsapp(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
-            <input type="text" placeholder="Link de Menú Digital o Web (opcional)" value={linkMenu} onChange={(e) => setLinkMenu(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
-            <input type="text" placeholder="Link de respaldo cuando venza Pro (ej: Google)" value={urlDestino} onChange={(e) => setUrlDestino(e.target.value)} style={{ width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #ccc' }} />
-          </div>
-        )}
-
-        {tipoDestino === 'wifi' && (
-          <>
-            <label style={{ fontWeight: '700', fontSize: '14px' }}>
-              Nombre de la red Wi-Fi:
-              <input type="text" required placeholder="Ej: Cafe_Clientes" value={wifiSsid} onChange={(e) => setWifiSsid(e.target.value)} style={{ width: '100%', padding: '12px', marginTop: '6px', borderRadius: '8px', border: '1px solid #ccc' }} />
-            </label>
-            <label style={{ fontWeight: '700', fontSize: '14px' }}>
-              Contraseña del Wi-Fi:
-              <input type="text" required placeholder="Contraseña" value={wifiPassword} onChange={(e) => setWifiPassword(e.target.value)} style={{ width: '100%', padding: '12px', marginTop: '6px', borderRadius: '8px', border: '1px solid #ccc' }} />
-            </label>
-          </>
-        )}
-
-        {!placa.activada && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label style={{ fontWeight: '700', fontSize: '14px' }}>
-              Creá tu PIN secreto (o generá uno automático):
-            </label>
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <input type="text" required maxLength={6} placeholder="Ej: 1234" value={nuevoPin} onChange={(e) => setNuevoPin(e.target.value)} style={{ flex: 1, padding: '12px', borderRadius: '8px', border: '1px solid #ccc', fontSize: '16px', fontWeight: '700', textAlign: 'center' }} />
-              <button
-                type="button"
-                onClick={() => setNuevoPin(String(Math.floor(1000 + Math.random() * 9000)))}
-                style={{ padding: '0 14px', backgroundColor: '#0f172a', color: '#38bdf8', border: '1px solid #38bdf8', borderRadius: '8px', fontWeight: '800', fontSize: '12px', cursor: 'pointer' }}
-              >
-                🎲 Generar PIN
-              </button>
-            </div>
-            <small style={{ color: '#64748b' }}>Anotalo o sacale captura. Incluye 30 días gratis de TapPlus Pro al activar.</small>
-          </div>
-        )}
-
-        <button type="submit" style={{ padding: '14px', backgroundColor: '#2563eb', color: '#fff', fontWeight: 'bold', border: 'none', borderRadius: '8px', fontSize: '1rem', cursor: 'pointer' }}>
-          Guardar y Activar Placa
-        </button>
-      </form>
-      {mensaje && <p style={{ color: 'red', textAlign: 'center', marginTop: '12px' }}>{mensaje}</p>}
-    </main>
-  );
-}
-
-export default function PaginaPlaca() {
-  return (
-    <Suspense fallback={<div style={{ textAlign: 'center', marginTop: '50px', fontFamily: 'sans-serif' }}>Cargando...</div>}>
-      <ContenidoPlaca />
-    </Suspense>
-  );
-}
