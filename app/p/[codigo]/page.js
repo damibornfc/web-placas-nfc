@@ -231,14 +231,18 @@ function ContenidoPlaca() {
           </div>
         )}
 
-        <a
-          href="https://mercadopago.com.ar"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ display: 'block', width: '100%', padding: '14px', backgroundColor: '#0f172a', color: '#fff', borderRadius: '12px', textDecoration: 'none', fontWeight: '700', fontSize: '15px', boxSizing: 'border-box' }}
+        <button
+          type="button"
+          onClick={() => {
+            window.location.href = 'mercadopago://home';
+            setTimeout(() => {
+              window.location.href = 'https://mercadopago.com.ar';
+            }, 1500);
+          }}
+          style={{ display: 'block', width: '100%', padding: '14px', backgroundColor: '#0f172a', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: '700', fontSize: '15px', cursor: 'pointer', boxSizing: 'border-box' }}
         >
           💸 Abrir Mercado Pago
-        </a>
+        </button>
 
         <div style={{ marginTop: '28px' }}>
           <a href={'/p/' + codigo + '?edit=true'} style={{ color: '#64748b', fontSize: '13px', textDecoration: 'none' }}>⚙️ Configurar placa</a>
