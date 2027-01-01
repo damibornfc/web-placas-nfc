@@ -77,9 +77,16 @@ function ContenidoPlaca() {
           if (!link.startsWith('http://') && !link.startsWith('https://')) {
             link = 'https://' + link;
           }
-          window.location.replace(link);
-          return;
+          setUrlDestino(link);
+          
         }
+      
+          
+          
+          
+
+          
+        
       }
       setCargando(false);
     }
@@ -233,18 +240,38 @@ function ContenidoPlaca() {
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={() => {
-            window.location.href = 'mercadopago://home';
-            setTimeout(() => {
-              window.location.href = 'https://mercadopago.com.ar';
-            }, 1500);
-          }}
-          style={{ display: 'block', width: '100%', padding: '14px', backgroundColor: '#0f172a', color: '#fff', border: 'none', borderRadius: '12px', fontWeight: '700', fontSize: '15px', cursor: 'pointer', boxSizing: 'border-box' }}
-        >
-          💸 Abrir Mercado Pago
-        </button>
+        <a
+            href={
+              placa.url_destino && placa.url_destino.trim()
+                ? formatearUrl(placa.url_destino)
+                : 'https://mercadopago.com.ar'
+            }
+            rel="noopener noreferrer"
+            style={{
+              display: 'block',
+              width: '100%',
+              padding: '15px',
+              backgroundColor: '#009ee3',
+              color: '#ffffff',
+              borderRadius: '12px',
+              textDecoration: 'none',
+              fontWeight: 'bold',
+              fontSize: '16px',
+              textAlign: 'center',
+              marginTop: '14px'
+            }}
+          >
+            💸 Abrir Mercado Pago
+          </a>
+        
+      
+          
+            
+              
+      
+        
+     
+      
 
         <div style={{ marginTop: '28px' }}>
           <a href={'/p/' + codigo + '?edit=true'} style={{ color: '#64748b', fontSize: '13px', textDecoration: 'none' }}>⚙️ Configurar placa</a>
@@ -421,7 +448,28 @@ const formatearUrl = (u) => {
               )}
             </div>
           )}
-        </div>
+        </div> 
+          {placa.url_destino && (
+          <a
+            href={formatearUrl(placa.url_destino)}
+            rel="noopener noreferrer"
+            style={{
+              display: 'block',
+              width: '100%',
+              padding: '16px',
+              backgroundColor: '#0284c7',
+              color: '#ffffff',
+              borderRadius: '12px',
+              textDecoration: 'none',
+              fontWeight: 'bold',
+              fontSize: '16px',
+              textAlign: 'center',
+              marginTop: '14px'
+            }}
+          >
+            Continuar ahora →
+          </a>
+        )}
 
         <div style={{ marginTop: '28px' }}>
           <a href={'/p/' + codigo + '?edit=true'} style={{ color: '#64748b', fontSize: '13px', textDecoration: 'none' }}>⚙️ Configurar placa</a>
