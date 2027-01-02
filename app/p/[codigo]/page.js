@@ -78,7 +78,8 @@ function ContenidoPlaca() {
             link = 'https://' + link;
           }
           setUrlDestino(link);
-          
+          setCargando(false);
+          return;
         }
       
           
