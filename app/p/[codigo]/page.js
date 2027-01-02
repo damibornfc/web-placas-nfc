@@ -66,9 +66,7 @@ function ContenidoPlaca() {
       setMpTitular(data.mp_titular || '');
 
       if (data.activada && !modoEdicionForzado) {
-              if (data.tipo_destino === 'multi' || data.tipo_destino === 'wifi' || data.tipo_destino === 'mercadopago') {
-
-') {
+              if (data.tipo_destino === 'multi' || data.tipo_destino === 'wifi' || data.tipo_destino === 'mercadopago') {') {
           setCargando(false);
           return;
         }
